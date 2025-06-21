@@ -1,0 +1,104 @@
+import { Menu, School } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Button } from "../ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import DarkMode from "@/DarkMode";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+
+const Navbar = () => {
+  const user = true;
+
+  return (
+    <div className="w-full flex items-center justify-between px-4 py-6 dark:bg-[#0A0A0A] bg-white border-b dark:border-b-gray-600 border-b-gray-200 z-10">
+      <div className="flex items-center gap-2">
+        <School size={30} />
+        <h2 className="hidden font-semibold text-2xl">LearnStack</h2>
+      </div>
+      <div className="flex items-center gap-4">
+        <div className="hidden md:flex">
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger>
+                <Avatar>
+                  <AvatarImage src="https://github.com/shadcn.png" />
+                  <AvatarFallback>CN</AvatarFallback>
+                </Avatar>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>My Learnings</DropdownMenuItem>
+                <DropdownMenuItem>Edit Profile</DropdownMenuItem>
+                <DropdownMenuItem>Logout</DropdownMenuItem>
+                <DropdownMenuItem>Subscription</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <div className="flex items-center gap-2">
+              <Button variant="outline" className="bg-transparent">
+                Login
+              </Button>
+              <Button>Sign Up</Button>
+            </div>
+          )}
+        </div>
+        <div>
+          <DarkMode />
+        </div>
+        <div className="flex md:hidden">
+          <MobileNavbar />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Navbar;
+
+const MobileNavbar = () => {
+  const role = "instructor";
+  return (
+    <Sheet>
+      <SheetTrigger>
+        <Menu />
+      </SheetTrigger>
+      <SheetContent>
+        <SheetHeader>
+          <div className="flex items-end justify-between">
+            <SheetTitle className="mt-16 text-xl">LearnStack</SheetTitle>
+            <Avatar>
+              <AvatarImage src="https://github.com/shadcn.png" />
+              <AvatarFallback>CN</AvatarFallback>
+            </Avatar>
+          </div>
+          <SheetDescription></SheetDescription>
+          <nav className="flex flex-col gap-2">
+            <span>My Learnings</span>
+            <span>Edit Profile</span>
+            <span>Logout</span>
+          </nav>
+          {role === "instructor" && (
+            <SheetFooter>
+              <Button>Dashboard</Button>
+            </SheetFooter>
+          )}
+        </SheetHeader>
+      </SheetContent>
+    </Sheet>
+  );
+};

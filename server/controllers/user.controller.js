@@ -1,5 +1,5 @@
 import { generateToken } from "../utils/generateToken.js";
-import {User} from "../models/user.model.js";
+import { User } from "../models/user.model.js";
 import bcrypt from "bcrypt";
 
 export const register = async (req, res) => {
@@ -7,7 +7,7 @@ export const register = async (req, res) => {
     const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
-      res.status(400).json({
+      return res.status(400).json({
         success: false,
         message: "All fields are required",
       });
@@ -15,7 +15,7 @@ export const register = async (req, res) => {
 
     const user = await User.findOne({ email });
     if (user) {
-      res.status(400).json({
+      return res.status(400).json({
         success: false,
         message: "User already resgistered. Please login",
       });
@@ -27,7 +27,7 @@ export const register = async (req, res) => {
       email,
       password: hashedPassword,
     });
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
       message: "Account created successfully",
     });
@@ -41,7 +41,7 @@ export const login = async (req, res) => {
     const { email, password } = req.body;
 
     if (!email || !password) {
-      res.status(400).json({
+      return res.status(400).json({
         success: false,
         message: "All fields are required",
       });
@@ -49,7 +49,7 @@ export const login = async (req, res) => {
 
     const user = await User.findOne({ email });
     if (!user) {
-      res.status(400).json({
+      return res.status(400).json({
         success: false,
         message: "Email or password is incorrect",
       });
@@ -57,18 +57,19 @@ export const login = async (req, res) => {
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-      res.status(400).json({
+      return res.status(400).json({
         success: false,
         message: "Email or password is incorrect",
       });
     }
 
-    generateToken(res, user, `Welcome back ${user.name}`)
-    res.status(200).json({
-      success: true,
-      message: "",
-    });
+    generateToken(res, user, `Welcome back ${user.name}`);
+
   } catch (error) {
-    console.log(error);
+    console.error("Login Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
   }
 };

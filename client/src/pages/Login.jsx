@@ -81,9 +81,9 @@ export function Login() {
 <div className="w-full h-screen flex items-center justify-center">
   <div className="flex w-full max-w-sm flex-col gap-6">
     <Tabs defaultValue="login">
-      <TabsList className="">
-        <TabsTrigger value="login" className="text-white">Login</TabsTrigger>
-        <TabsTrigger value="signup" className="text-white">Signup</TabsTrigger>
+      <TabsList className="w-full">
+        <TabsTrigger value="login">Login</TabsTrigger>
+        <TabsTrigger value="signup">Signup</TabsTrigger>
       </TabsList>
 
       {/* Login Tab */}
@@ -172,7 +172,7 @@ export function Login() {
           </CardContent>
           <CardFooter>
             <Button onClick={() => handleRegistration("signup")}>
-              {registerLoading ? <PulseLoader /> : "Login"}
+              {registerLoading ? <PulseLoader /> : "Create an account"}
             </Button>
           </CardFooter>
         </Card>
