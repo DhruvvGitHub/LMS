@@ -1,5 +1,3 @@
-import { AppWindowIcon, CodeIcon } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -13,6 +11,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useState } from "react";
+import {
+  useLoginUserMutation,
+  useRegisterUserMutation,
+} from "@/features/api/authApi";
+import {PulseLoader} from "react-spinners"
+import { toast } from "sonner";
 
 export function Login() {
   const [loginInput, setLoginInput] = useState({
@@ -26,6 +30,26 @@ export function Login() {
     password: "",
   });
 
+  const [
+    registerUser,
+    {
+      data: registerData,
+      error: registerError,
+      isLoading: registerLoading,
+      isSuccess: registerSuccess,
+    }
+  ] = useRegisterUserMutation();
+
+  const [
+    loginUser,
+    {
+      data: loginrData,
+      error: loginError,
+      isLoading: loginLoading,
+      isSuccess: loginSuccess,
+    }
+  ] = useLoginUserMutation();
+
   const changeInputHandler = (e, type) => {
     const { name, value } = e.target;
     if (type === "signup") {
@@ -35,110 +59,128 @@ export function Login() {
     }
   };
 
-  const handleRegistration = (type) => {
-    if(type === "signup") {
-        console.log(signUpInput)
-    } else {
-        console.log(loginInput);
-    }
+  const handleRegistration = async (type) => {
+  const inputData = type === "signup" ? signUpInput : loginInput;
+  const action = type === "signup" ? registerUser : loginUser;
+
+  try {
+    const response = await action(inputData).unwrap();
+
+    toast.success(
+      type === "signup"
+        ? "Account created successfully!"
+        : `Welcome back, ${response?.user?.name || "User"}!`
+    );
+  } catch (error) {
+    toast.error(error?.data?.message || "Something went wrong");
   }
+};
+
 
   return (
-    <div className="w-full h-screen flex items-center justify-center bg-red-500">
-      <div className="flex w-full max-w-sm flex-col gap-6 bg-red-100">
-        <Tabs defaultValue="login">
-          <TabsList className="bg-red-400">
-            <TabsTrigger value="login" className="text-white">
-              Login
-            </TabsTrigger>
-            <TabsTrigger value="signup" className="bg-red-400 text-white">
-              Signup
-            </TabsTrigger>
-          </TabsList>
-          <TabsContent value="login">
-            <Card>
-              <CardHeader>
-                <CardTitle>Login</CardTitle>
-                <CardDescription>
-                  to your existing account if you have one
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="grid gap-6">
-                <div className="grid gap-3">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    onChange={(e) => changeInputHandler(e, "login")}
-                    name="email"
-                    value={loginInput.email}
-                    type="text"
-                    placeholder="pedro@gmail.com"
-                    required
-                  />
-                </div>
-                <div className="grid gap-3">
-                  <Label htmlFor="password">Password</Label>
-                  <Input
-                    onChange={(e) => changeInputHandler(e, "login")}
-                    name="password"
-                    value={loginInput.password}
-                    type="password"
-                    required
-                  />
-                </div>
-              </CardContent>
-              <CardFooter>
-                <Button onClick={()=> handleRegistration("login")}>Login</Button>
-              </CardFooter>
-            </Card>
-          </TabsContent>
-          <TabsContent value="signup">
-            <Card>
-              <CardHeader>
-                <CardTitle>Signup</CardTitle>
-                <CardDescription>and create a new account</CardDescription>
-              </CardHeader>
-              <CardContent className="grid gap-6">
-                <div className="grid gap-3">
-                  <Label htmlFor="name">Name</Label>
-                  <Input
-                    onChange={(e) => changeInputHandler(e, "signup")}
-                    name="name"
-                    value={signUpInput.name}
-                    type="text"
-                    placeholder="Pedro Duarte"
-                    required
-                  />
-                </div>
-                <div className="grid gap-3">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    onChange={(e) => changeInputHandler(e, "signup")}
-                    name="email"
-                    value={signUpInput.email}
-                    type="text"
-                    placeholder="pedro@gmail.com"
-                    required
-                  />
-                </div>
-                <div className="grid gap-3">
-                  <Label htmlFor="password">Password</Label>
-                  <Input
-                    onChange={(e) => changeInputHandler(e, "signup")}
-                    name="password"
-                    value={signUpInput.password}
-                    type="password"
-                    required
-                  />
-                </div>
-              </CardContent>
-              <CardFooter>
-                <Button onClick={()=> handleRegistration("signup")}>Create Account</Button>
-              </CardFooter>
-            </Card>
-          </TabsContent>
-        </Tabs>
-      </div>
-    </div>
+<div className="w-full h-screen flex items-center justify-center">
+  <div className="flex w-full max-w-sm flex-col gap-6">
+    <Tabs defaultValue="login">
+      <TabsList className="">
+        <TabsTrigger value="login" className="text-white">Login</TabsTrigger>
+        <TabsTrigger value="signup" className="text-white">Signup</TabsTrigger>
+      </TabsList>
+
+      {/* Login Tab */}
+      <TabsContent value="login">
+        <Card>
+          <CardHeader>
+            <CardTitle>Login</CardTitle>
+            <CardDescription>to your existing account if you have one</CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-6">
+            <div className="grid gap-3">
+              <Label htmlFor="login-email">Email</Label>
+              <Input
+                id="login-email"
+                name="email"
+                value={loginInput.email}
+                onChange={(e) => changeInputHandler(e, "login")}
+                type="text"
+                placeholder="pedro@gmail.com"
+                required
+              />
+            </div>
+            <div className="grid gap-3">
+              <Label htmlFor="login-password">Password</Label>
+              <Input
+                id="login-password"
+                name="password"
+                value={loginInput.password}
+                onChange={(e) => changeInputHandler(e, "login")}
+                type="password"
+                required
+              />
+            </div>
+          </CardContent>
+          <CardFooter>
+            <Button onClick={() => handleRegistration("login")}>
+              {loginLoading ? <PulseLoader /> : "Login"}
+            </Button>
+          </CardFooter>
+        </Card>
+      </TabsContent>
+
+      {/* Signup Tab */}
+      <TabsContent value="signup">
+        <Card>
+          <CardHeader>
+            <CardTitle>Signup</CardTitle>
+            <CardDescription>and create a new account</CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-6">
+            <div className="grid gap-3">
+              <Label htmlFor="signup-name">Name</Label>
+              <Input
+                id="signup-name"
+                name="name"
+                value={signUpInput.name}
+                onChange={(e) => changeInputHandler(e, "signup")}
+                type="text"
+                placeholder="Pedro Duarte"
+                required
+              />
+            </div>
+            <div className="grid gap-3">
+              <Label htmlFor="signup-email">Email</Label>
+              <Input
+                id="signup-email"
+                name="email"
+                value={signUpInput.email}
+                onChange={(e) => changeInputHandler(e, "signup")}
+                type="text"
+                placeholder="pedro@gmail.com"
+                required
+              />
+            </div>
+            <div className="grid gap-3">
+              <Label htmlFor="signup-password">Password</Label>
+              <Input
+                id="signup-password"
+                name="password"
+                value={signUpInput.password}
+                onChange={(e) => changeInputHandler(e, "signup")}
+                type="password"
+                required
+              />
+            </div>
+          </CardContent>
+          <CardFooter>
+            <Button onClick={() => handleRegistration("signup")}>
+              {registerLoading ? <PulseLoader /> : "Login"}
+            </Button>
+          </CardFooter>
+        </Card>
+      </TabsContent>
+    </Tabs>
+  </div>
+</div>
+
   );
 }
 
