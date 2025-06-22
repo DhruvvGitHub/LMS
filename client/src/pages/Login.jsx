@@ -17,8 +17,12 @@ import {
 } from "@/features/api/authApi";
 import {PulseLoader} from "react-spinners"
 import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
+
 
 export function Login() {
+  const navigate = useNavigate()
+
   const [loginInput, setLoginInput] = useState({
     email: "",
     password: "",
@@ -65,6 +69,9 @@ export function Login() {
 
   try {
     const response = await action(inputData).unwrap();
+    if(response.success) {
+      navigate("/")
+    }
 
     toast.success(
       type === "signup"
