@@ -1,32 +1,30 @@
-import React, { useState } from 'react'
-import { Skeleton } from "@/components/ui/skeleton"
-import Course from './Course'
+import React, { useState } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
+import Course from "./Course";
 
 const Courses = () => {
-
-    const [isLoading, setisLoading] = useState(false)
-    const courses = [1,2,3,4,5,6]
+  const [isLoading, setisLoading] = useState(false);
+  const courses = [1, 2, 3, 4, 5, 6];
 
   return (
-    <div className='mt-8'>
-        <div>
-            <h2 className='text-xl md:text-2xl font-semibold mb-2' >Explore All Courses</h2>
-        </div>
-        <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
-            {
-                isLoading ? Array.from({length:8}).map((_, index) => (
-                    <CourseSkeleton key={index} />
-                ) )  : courses.map((course, index) => (
-                    <Course key={index} />
-                ))
-            }
-        </div>
+    <div className="mt-8">
+      <div>
+        <h2 className="text-xl md:text-2xl font-semibold mb-2">
+          Explore All Courses
+        </h2>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+        {isLoading
+          ? Array.from({ length: 8 }).map((_, index) => (
+              <CourseSkeleton key={index} />
+            ))
+          : courses.map((course, index) => <Course key={index} buttonText="Buy now" />)}
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default Courses
-
+export default Courses;
 
 const CourseSkeleton = () => {
   return (

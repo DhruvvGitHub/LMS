@@ -5,7 +5,7 @@ const MainLayout = () => {
   return (
     <div>
       <Navbar />
-      <div className="px-8"> {/* pt-20 to prevent overlap with fixed Navbar */}
+      <div className="w-fulll px-4 mt-4">
         <Outlet />
       </div>
     </div>

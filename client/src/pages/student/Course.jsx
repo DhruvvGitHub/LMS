@@ -3,9 +3,9 @@ import React from 'react'
 import { Badge } from "@/components/ui/badge"
 import { Button } from '@/components/ui/button'
 
-const Course = () => {
+const Course = ({buttonText}) => {
   return (
-    <div className='overflow-hidden'>
+    <div className='cursor-pointer'>
         <Card className="p-0 pb-4 overflow-hidde">
             <img src="https://img-c.udemycdn.com/course/240x135/6375895_c850_2.jpg" alt="" />
             <CardContent>
@@ -23,11 +23,10 @@ const Course = () => {
                     <p className='text-lg font-medium'>₹999</p>
                 </div>
             </div>
-            <Button variant="outline" className="w-fit bg-gradient-to-r from-purple-500 via-zinc-800 to-pink-600 text-white hover:text-white">Buy now</Button>
+            <Button variant="outline" className="w-fit bg-gradient-to-r from-purple-500 via-zinc-800 to-pink-600 text-white hover:text-white">{buttonText}</Button>
                 </div>
         </CardContent>
         </Card>
-        
     </div>
   )
 }
