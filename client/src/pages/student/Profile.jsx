@@ -19,32 +19,40 @@ import { useLoadUserQuery } from "@/features/api/authApi";
 
 const Profile = () => {
 
-    const {data, isLoading} = useLoadUserQuery()
+    const {data, isLoading, isFetching} = useLoadUserQuery()
     console.log(data);
-
-//   const [isLoading, setIsLoading] = useState(false);
-  const enrolledCourses = [1, 2, 3, 45];
-
-  return (
+    
+    if (isLoading || isFetching || !data) {
+       return (
+        Array.from({ length: 8 }).map((_, index) => (
+            <ProfileSkeleton key={index} />
+          ))
+       )
+    }
+    //   const enrolledCourses = [1, 2, 3, 45];
+    
+    const {user} = data
+    return (
     <div>
       <h2 className="text-xl md:text-2xl font-medium mb-4">Profile Details</h2>
       <Card className="px-4">
         <div className="flex flex-col gap-4">
           <div>
             <Avatar className="w-20 h-20">
-              <AvatarImage src="https://github.com/shadcn.png" />
+              <AvatarImage src={user.photoUrl} />
               <AvatarFallback>CN</AvatarFallback>
             </Avatar>
           </div>
           <div className="flex flex-col gap-2">
             <h2 className="font-medium">
-              Name: <span className="text-zinc-500">My Name</span>{" "}
+              Name: <span className="text-zinc-500">{user.name}</span>{" "}
             </h2>
             <h2 className="font-medium">
-              Email: <span className="text-zinc-500">My email</span>{" "}
+              Email: <span className="text-zinc-500">{user.email}</span>{" "}
             </h2>
             <h2 className="font-medium">
-              Role: <span className="text-zinc-500">My Role</span>{" "}
+              Role: <span className="text-zinc-500">{user.role.charAt(0).toUpperCase() + user.role.slice(1)}
+</span>{" "}
             </h2>
           </div>
         </div>
@@ -89,11 +97,7 @@ const Profile = () => {
       </Card>
       <h2 className="my-4 text-xl md:text-2xl font-medium">Enrolled Courses</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-        {isLoading ? (
-          Array.from({ length: 8 }).map((_, index) => (
-            <ProfileSkeleton key={index} />
-          ))
-        ) : enrolledCourses.length === 0 ? (
+        {user.enrolledCourses.length === 0 ? (
           <div className="w-full col-span-full mt-8 flex flex-col items-center">
             <p className="text-center text-lg md:text-xl lg:text-2xl text-zinc-500">
               You are not enrolled in any course
@@ -106,8 +110,8 @@ const Profile = () => {
             </Button>
           </div>
         ) : (
-          enrolledCourses.map((course, index) => (
-            <Course key={index} buttonText="Learn now" />
+          user.enrolledCourses.map((course, index) => (
+            <Course key={index} course={course} buttonText="Learn now" />
           ))
         )}
       </div>
