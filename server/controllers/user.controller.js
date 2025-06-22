@@ -1,6 +1,7 @@
 import { generateToken } from "../utils/generateToken.js";
 import { User } from "../models/user.model.js";
 import bcrypt from "bcrypt";
+import { deleteImagesFromCloudinary, deleteVideosFromCloudinary, uploadMedia } from "../utils/cloudinary.js";
 
 export const register = async (req, res) => {
   try {
@@ -105,3 +106,42 @@ export const getUserProfile = async (req, res) => {
     console.log(error);
   }
 };
+
+
+export const updateProfile = async (req, res) => {
+  try {
+    const userId = req.userId
+    const {name} = req.body
+    const profilePhoto = req.file
+
+    const user = await User.findById(userId)
+    if(!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found"
+      })
+    }
+
+    // extract public id of old image from url if it exists and delete it
+    if(user.photoUrl) {
+      const puclicId = user.photoUrl.split("/").pop().split(".")[0]
+      deleteImagesFromCloudinary(puclicId)
+    }
+
+    // then upload new photo 
+    const cloudResponse = await uploadMedia(profilePhoto?.path)
+    const photoUrl = cloudResponse?.secure_url
+    const updatedData = {name, photoUrl}
+
+    const updatedUser = await User.findByIdAndUpdate(userId, updatedData, {new:true}).select("-password")
+
+    return res.status(200).json({
+      success: true, 
+      message: "Profile updated successfully",
+      user: updatedUser
+    })
+
+  } catch (error) {
+    console.log("Backend error:", error);
+  }
+}

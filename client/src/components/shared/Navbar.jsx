@@ -19,10 +19,24 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useLogoutUserMutation } from "@/features/api/authApi";
+import { toast } from "sonner";
 
 const Navbar = () => {
   const user = true;
+  const navigate = useNavigate()
+
+  const [logoutUser, {data, isSuccess}] = useLogoutUserMutation()
+
+  const logoutHandler = async () => {
+    const res = await logoutUser().unwrap()
+    console.log(res);
+    if(res.success) {
+      toast.success(res.message)
+      navigate("/login")
+    }
+  }
 
   return (
     <div className="w-full flex items-center justify-between px-4 py-6 dark:bg-[#0A0A0A] bg-white border-b dark:border-b-gray-600 border-b-gray-200 z-10">
@@ -47,7 +61,7 @@ const Navbar = () => {
                 <DropdownMenuItem>
                   <Link to="/profile" className="text-zinc-900">My Profile</Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem>Logout</DropdownMenuItem>
+                <DropdownMenuItem onClick={logoutHandler}>Logout</DropdownMenuItem>
                 <DropdownMenuItem>Subscription</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

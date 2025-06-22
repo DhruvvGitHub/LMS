@@ -3,9 +3,9 @@ import { Outlet } from "react-router-dom";
 
 const MainLayout = () => {
   return (
-    <div>
+    <div className="min-h-screen flex flex-col">
       <Navbar />
-      <div className="w-fulll px-4 mt-4">
+      <div className="w-full flex-1 p-4 flex flex-col items-center justify-center">
         <Outlet />
       </div>
     </div>

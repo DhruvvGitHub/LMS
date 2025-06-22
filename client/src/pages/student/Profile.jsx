@@ -15,24 +15,69 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Course from "./Course";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useLoadUserQuery } from "@/features/api/authApi";
+import {
+  useLoadUserQuery,
+  useUpdateUserMutation,
+} from "@/features/api/authApi";
+import { useState } from "react";
+import { toast } from "sonner";
+import { MoonLoader } from "react-spinners";
 
 const Profile = () => {
+  const { data, isLoading, isFetching, refetch } = useLoadUserQuery();
+  const [
+    updateUser,
+    { data: updateUserData, isLoading: updateLoading, error },
+  ] = useUpdateUserMutation();
 
-    const {data, isLoading, isFetching} = useLoadUserQuery()
-    console.log(data);
-    
-    if (isLoading || isFetching || !data) {
-       return (
-        Array.from({ length: 8 }).map((_, index) => (
-            <ProfileSkeleton key={index} />
-          ))
-       )
+  const [input, setInput] = useState({
+    name: "",
+    profilePhoto: "",
+  });
+
+  const [open, setOpen] = useState(false);
+
+  const changeInputHandler = (e) => {
+    setInput({ ...input, [e.target.name]: e.target.value });
+  };
+
+  const changeFileHandler = (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setInput({ ...input, profilePhoto: file });
     }
-    //   const enrolledCourses = [1, 2, 3, 45];
-    
-    const {user} = data
-    return (
+  };
+
+  const updateUserHandler = async (e) => {
+    e.preventDefault();
+    try {
+      const formData = new FormData();
+      formData.append("name", input.name);
+      formData.append("profilePhoto", input.profilePhoto);
+
+      const res = await updateUser(formData).unwrap(); // get the actual response
+
+      if (res.success) {
+        toast.success("Profile updated successfully");
+        setOpen(false); 
+        refetch()
+      } else {
+        toast.error(res.message || "Could not update profile");
+      }
+    } catch (err) {
+      toast.error("Something went wrong");
+      console.error(err);
+    }
+  };
+
+  if (isLoading || isFetching || !data) {
+    return Array.from({ length: 8 }).map((_, index) => (
+      <ProfileSkeleton key={index} />
+    ));
+  }
+
+  const user = data && data.user;
+  return (
     <div>
       <h2 className="text-xl md:text-2xl font-medium mb-4">Profile Details</h2>
       <Card className="px-4">
@@ -51,17 +96,22 @@ const Profile = () => {
               Email: <span className="text-zinc-500">{user.email}</span>{" "}
             </h2>
             <h2 className="font-medium">
-              Role: <span className="text-zinc-500">{user.role.charAt(0).toUpperCase() + user.role.slice(1)}
-</span>{" "}
+              Role:{" "}
+              <span className="text-zinc-500">
+                {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
+              </span>{" "}
             </h2>
           </div>
         </div>
         <div>
-          <Dialog>
+          <Dialog open={open} onOpenChange={setOpen}>
             <form>
               <DialogTrigger asChild>
-                <Button variant="outline">Edit Profile</Button>
+                <Button variant="outline" onClick={() => setOpen(true)}>
+                  Edit Profile
+                </Button>
               </DialogTrigger>
+
               <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
                   <DialogTitle>Edit profile</DialogTitle>
@@ -73,22 +123,37 @@ const Profile = () => {
                 <div className="grid gap-4">
                   <div className="grid gap-3">
                     <Label htmlFor="name">Name</Label>
-                    <Input id="name" name="name" />
-                  </div>
-                  <div className="grid gap-3">
-                    <Label htmlFor="email">Email</Label>
-                    <Input id="email" name="email" />
+                    <Input
+                      onChange={changeInputHandler}
+                      value={input.name}
+                      id="name"
+                      name="name"
+                    />
                   </div>
                   <div className="grid gap-3">
                     <Label htmlFor="profile-photo">Proifle Photo</Label>
-                    <Input type="file" accept="image/*" name="profile-photo" />
+                    <Input
+                      onChange={changeFileHandler}
+                      type="file"
+                      accept="image/*"
+                      name="profile-photo"
+                    />
                   </div>
                 </div>
                 <DialogFooter>
-                  <DialogClose asChild>
-                    <Button variant="outline">Cancel</Button>
-                  </DialogClose>
-                  <Button type="submit">Save changes</Button>
+                  <Button variant="outline" onClick={() => setOpen(false)}>
+                    Cancel
+                  </Button>
+                  <Button type="submit" onClick={updateUserHandler}>
+                    {updateLoading ? (
+                      <div className="flex items-center gap-2">
+                        <MoonLoader size={16} color="white" />
+                        <span>Please wait</span>
+                      </div>
+                    ) : (
+                      "Save Changes"
+                    )}
+                  </Button>
                 </DialogFooter>
               </DialogContent>
             </form>
