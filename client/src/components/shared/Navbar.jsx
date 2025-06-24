@@ -22,21 +22,22 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import { useLogoutUserMutation } from "@/features/api/authApi";
 import { toast } from "sonner";
+import { useSelector } from "react-redux";
 
 const Navbar = () => {
-  const user = true;
-  const navigate = useNavigate()
+  const { user } = useSelector((store) => store.auth);
+  const navigate = useNavigate();
 
-  const [logoutUser, {data, isSuccess}] = useLogoutUserMutation()
+  const [logoutUser, { data, isSuccess }] = useLogoutUserMutation();
 
   const logoutHandler = async () => {
-    const res = await logoutUser().unwrap()
+    const res = await logoutUser().unwrap();
     console.log(res);
-    if(res.success) {
-      toast.success(res.message)
-      navigate("/login")
+    if (res.success) {
+      toast.success(res.message);
+      navigate("/login");
     }
-  }
+  };
 
   return (
     <div className="w-full flex items-center justify-between px-4 py-6 dark:bg-[#0A0A0A] bg-white border-b dark:border-b-gray-600 border-b-gray-200 z-10">
@@ -50,27 +51,42 @@ const Navbar = () => {
             <DropdownMenu>
               <DropdownMenuTrigger>
                 <Avatar>
-                  <AvatarImage src="https://github.com/shadcn.png" />
+                  <AvatarImage src={user?.photoUrl} />
                   <AvatarFallback>CN</AvatarFallback>
                 </Avatar>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuLabel>My Account</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem> <Link to="/my-learnings" className="text-zinc-900">My Learnings</Link> </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Link to="/profile" className="text-zinc-900">My Profile</Link>
+                  {" "}
+                  <Link to="/my-learnings" className="text-zinc-900">
+                    My Learnings
+                  </Link>{" "}
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={logoutHandler}>Logout</DropdownMenuItem>
-                <DropdownMenuItem>Subscription</DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Link to="/profile" className="text-zinc-900">
+                    My Profile
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={logoutHandler}>
+                  Logout
+                </DropdownMenuItem>
+                {user.role === "instructor" && (
+                  <DropdownMenuItem>Dashboard</DropdownMenuItem>
+                )}
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <div className="flex items-center gap-2">
-              <Button variant="outline" className="bg-transparent">
+              <Button
+                onClick={() => navigate("/login")}
+                variant="outline"
+                className="bg-transparent"
+              >
                 Login
               </Button>
-              <Button>Sign Up</Button>
+              <Button onClick={() => navigate("/login")}>Sign Up</Button>
             </div>
           )}
         </div>
@@ -105,9 +121,15 @@ const MobileNavbar = () => {
           </div>
           <SheetDescription></SheetDescription>
           <nav className="flex flex-col gap-2">
-            <span>My Learnings</span>
-            <span>Edit Profile</span>
-            <span>Logout</span>
+            <Link to="/my-learnings">
+              <span>My Learnings</span>
+            </Link>
+            <Link to="/profile">
+              <span>Edit Profile</span>
+            </Link>
+            <Link>
+              <span>Logout</span>
+            </Link>
           </nav>
           {role === "instructor" && (
             <SheetFooter>
