@@ -16,19 +16,26 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { PulseLoader } from "react-spinners";
 import { useNavigate, useParams } from "react-router-dom";
-import { useEditCourseMutation } from "@/features/api/courseApi";
+import {
+  useEditCourseMutation,
+  useGetCourseByIdQuery,
+} from "@/features/api/courseApi";
 import { toast } from "sonner";
+import LoadingScreen from "@/components/loader/LoadingScreen";
 
 const CourseTab = () => {
   const navigate = useNavigate();
   const params = useParams();
+  const courseId = params.id;
   const isPublished = true;
 
   const [editCourse, { data, isLoading, error, isSuccess }] =
     useEditCourseMutation();
+  const { data: courseByIdData, isLoading: courseByIdLoading } =
+    useGetCourseByIdQuery(courseId);
 
   const [previewThumbnail, setPreviewThumbnail] = useState(null);
 
@@ -63,8 +70,6 @@ const CourseTab = () => {
     }
   };
 
-  const courseId = params.id;
-
   const submitHandler = async (e) => {
     e.preventDefault();
     const formData = new FormData();
@@ -78,14 +83,30 @@ const CourseTab = () => {
     formData.append("courseThumbnail", input.courseThumbnail);
     const result = await editCourse({ formData, courseId });
 
-    console.log(result);
+    navigate("/admin/courses")
 
     if (result?.data?.success) {
-      toast.success(data?.message);
+      toast.success(data?.message || "Course updated successfully");
     } else {
       toast.error(error?.data?.message || "Could not update course");
     }
   };
+
+  const course = courseByIdData?.course;
+  useEffect(() => {
+    if (course) {
+      setInput({
+        title: course.title,
+        subtitle: course.subtitle,
+        description: course.description,
+        category: course.category,
+        difficultyLevel: course.difficultyLevel,
+        originalPrice: course.originalPrice,
+        sellingPrice: course.sellingPrice,
+        courseThumbnail: course.courseThumbnail,
+      });
+    }
+  }, [course]);
 
   return (
     <div>
@@ -138,6 +159,7 @@ const CourseTab = () => {
                 <div>
                   <Label className="text-lg">Category</Label>
                   <Select
+                  value={input.category} 
                     onValueChange={(value) =>
                       changeSelectHandler("category", value)
                     }
@@ -158,6 +180,7 @@ const CourseTab = () => {
                 <div>
                   <Label className="text-lg">Difficulty Level</Label>
                   <Select
+                   value={input.difficultyLevel} 
                     onValueChange={(value) =>
                       changeSelectHandler("difficultyLevel", value)
                     }
@@ -177,6 +200,7 @@ const CourseTab = () => {
                 <Label className="text-lg">Original Price (in ₹)</Label>
                 <Input
                   type="number"
+                  value={input.originalPrice}
                   onChange={changeInputHandler}
                   name="originalPrice"
                   placeholder="Ex. 2999"
@@ -186,6 +210,7 @@ const CourseTab = () => {
                 <Label className="text-lg">Selling Price (in ₹)</Label>
                 <Input
                   type="number"
+                  value={input.sellingPrice}
                   onChange={changeInputHandler}
                   name="sellingPrice"
                   placeholder="Ex. 999"
