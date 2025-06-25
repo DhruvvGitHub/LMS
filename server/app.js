@@ -2,9 +2,10 @@
 import express from "express"
 import connectDB from "./database/db.js";
 import dotenv from "dotenv"
-import userRoute from "./routes/user.route.js"
 import cookieParser from "cookie-parser";
 import cors from "cors";
+import userRoute from "./routes/user.route.js"
+import courseRoute from "./routes/course.route.js"
 
 dotenv.config()
 const app = express()
@@ -21,6 +22,7 @@ app.use(cors({
 }));
 
 app.use("/user", userRoute)
+app.use("/course", courseRoute)
 
 const PORT=process.env.PORT || 3000
 app.listen(PORT, () => {

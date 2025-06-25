@@ -127,7 +127,12 @@ export function Login() {
           </CardContent>
           <CardFooter>
             <Button onClick={() => handleRegistration("login")}>
-              {loginLoading ? <PulseLoader /> : "Login"}
+              {loginLoading ? (
+                <div className="flex items-center gap-2">
+                  <PulseLoader size="12" color="white" />
+                  <h5>Please wait</h5>
+                </div>
+                ) : "Login"}
             </Button>
           </CardFooter>
         </Card>
@@ -179,7 +184,12 @@ export function Login() {
           </CardContent>
           <CardFooter>
             <Button onClick={() => handleRegistration("signup")}>
-              {registerLoading ? <PulseLoader /> : "Create an account"}
+              {registerLoading ? (
+                <div className="flex items-center gap-2">
+                  <PulseLoader size="12" color="white" />
+                  <h5>Please wait</h5>
+                </div>
+                ) : "Create an account"}
             </Button>
           </CardFooter>
         </Card>

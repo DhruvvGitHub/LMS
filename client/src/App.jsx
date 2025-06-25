@@ -6,6 +6,10 @@ import MainLayout from "./layout/MainLayout";
 import Courses from "./pages/student/Courses";
 import MyLearning from "./pages/student/MyLearning";
 import Profile from "./pages/student/Profile";
+import CreateCourse from "./pages/admin/course/CreateCourse";
+import Sidebar from "./pages/admin/lecture/Sidebar";
+import Dashboard from "./pages/admin/Dashboard";
+import CourseTable from "./pages/admin/course/CourseTable";
 
 function App() {
   const appRouter = createBrowserRouter([
@@ -29,6 +33,25 @@ function App() {
         {
           path: "/profile",
           element: <Profile />
+        },
+        // admin routes start from here 
+        {
+          path: "admin",
+          element: <Sidebar />,
+          children: [
+            {
+              path: "dashboard",
+              element: <Dashboard />
+            },
+            {
+              path: "courses",
+              element: <CourseTable />
+            },
+            {
+              path: "courses/create",
+              element: <CreateCourse />
+            },
+          ]
         }
       ],
     },
@@ -36,6 +59,7 @@ function App() {
 
   return (
     <div>
+      
       <RouterProvider router={appRouter} />
     </div>
   );
