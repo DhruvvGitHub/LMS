@@ -1,4 +1,4 @@
-import {createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 const BASE_API = "http://localhost:3000/course";
 
 export const courseApi = createApi({
@@ -15,16 +15,23 @@ export const courseApi = createApi({
         method: "POST",
         body: { title, category },
       }),
-      invalidatesTags: ["Refetch_Creator_Course"]
+      invalidatesTags: ["Refetch_Creator_Course"],
     }),
     getCreatorCourse: builder.query({
       query: () => ({
         url: "/get",
-        method: "GET"
+        method: "GET",
       }),
-      providesTags: ["Refetch_Creator_Course"]
+      providesTags: ["Refetch_Creator_Course"],
+    }),
+    editCourse: builder.mutation({
+      query: ({formData, courseId}) => ({
+        url: `/edit/${courseId}`,
+        method: "PUT",
+        body: formData,
+      })
     }),
   }),
 });
 
-export const { useCreateCourseMutation, useGetCreatorCourseQuery } = courseApi;
+export const { useCreateCourseMutation, useGetCreatorCourseQuery, useEditCourseMutation } = courseApi;

@@ -10,6 +10,7 @@ import CreateCourse from "./pages/admin/course/CreateCourse";
 import Sidebar from "./pages/admin/lecture/Sidebar";
 import Dashboard from "./pages/admin/Dashboard";
 import CourseTable from "./pages/admin/course/CourseTable";
+import EditCourse from "./pages/admin/course/EditCourse";
 
 function App() {
   const appRouter = createBrowserRouter([
@@ -50,6 +51,10 @@ function App() {
             {
               path: "courses/create",
               element: <CreateCourse />
+            },
+            {
+              path: "courses/:id",
+              element: <EditCourse />
             },
           ]
         }

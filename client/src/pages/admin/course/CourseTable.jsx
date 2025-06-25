@@ -41,15 +41,15 @@ const CourseTable = () => {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {data?.courses?.map((course) => (
-              <TableRow>
+            {data?.courses?.map((course, index) => (
+              <TableRow key={index}>
                 <TableCell className="font-medium">{course?.title}</TableCell>
                 <TableCell>Paid</TableCell>
                 <TableCell>
                   {course?.isPublished ? "Published" : "Draft"}
                 </TableCell>
                 <TableCell className="text-right">
-                  <Button variant="outline">Edit</Button>
+                  <Button onClick={() => navigate(`${course._id}`)} variant="outline">Edit</Button>
                 </TableCell>
               </TableRow>
             ))}

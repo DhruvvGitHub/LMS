@@ -5,7 +5,7 @@ const courseSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
-  subTitle: {
+  subtitle: {
     type: String,
   },
   description: {
@@ -27,7 +27,7 @@ const courseSchema = new mongoose.Schema({
   },
   difficultyLevel: {
     type: String,
-    enum: ["beginner", "intermediate", "advanced"],
+    enum: ["beginner", "intermediate", "professional"],
   },
   thubnail: {
     type: String,

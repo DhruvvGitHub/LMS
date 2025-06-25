@@ -73,7 +73,9 @@ const Navbar = () => {
                   Logout
                 </DropdownMenuItem>
                 {user.role === "instructor" && (
-                  <DropdownMenuItem>Dashboard</DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Link to="/admin/courses">Dashboard</Link>
+                  </DropdownMenuItem>
                 )}
               </DropdownMenuContent>
             </DropdownMenu>
@@ -133,7 +135,9 @@ const MobileNavbar = () => {
           </nav>
           {role === "instructor" && (
             <SheetFooter>
-              <Button>Dashboard</Button>
+              <Button>
+                <Link to="/admin/courses">Dashboard</Link>
+              </Button>
             </SheetFooter>
           )}
         </SheetHeader>
