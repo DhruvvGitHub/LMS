@@ -8,10 +8,21 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useGetCreatorCourseQuery } from "@/features/api/courseApi";
 import { useNavigate } from "react-router-dom";
 
 const CourseTable = () => {
+  const { data, isLoading } = useGetCreatorCourseQuery();
   const navigate = useNavigate();
+
+  if (isLoading) {
+    console.log("loading");
+  }
+  if (data) {
+    console.log(data);
+  } else {
+    console.log("no");
+  }
 
   return (
     <div>
@@ -23,21 +34,25 @@ const CourseTable = () => {
           <TableCaption>A list of your created courses.</TableCaption>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[100px]">Title</TableHead>
-              <TableHead>Price</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Action</TableHead>
+              <TableCell className="font-medium">Title</TableCell>
+              <TableCell>Price</TableCell>
+              <TableCell>Status</TableCell>
+              <TableCell className="text-right">Actions</TableCell>
             </TableRow>
           </TableHeader>
           <TableBody>
-            <TableRow>
-              <TableCell className="font-medium">INV001</TableCell>
-              <TableCell>Paid</TableCell>
-              <TableCell>Credit Card</TableCell>
-              <TableCell className="text-right">
-                <Button variant="outline">Edit</Button>
-              </TableCell>
-            </TableRow>
+            {data?.courses?.map((course) => (
+              <TableRow>
+                <TableCell className="font-medium">{course?.title}</TableCell>
+                <TableCell>Paid</TableCell>
+                <TableCell>
+                  {course?.isPublished ? "Published" : "Draft"}
+                </TableCell>
+                <TableCell className="text-right">
+                  <Button variant="outline">Edit</Button>
+                </TableCell>
+              </TableRow>
+            ))}
           </TableBody>
         </Table>
       </div>

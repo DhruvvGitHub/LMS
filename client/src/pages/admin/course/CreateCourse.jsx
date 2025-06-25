@@ -18,28 +18,33 @@ const CreateCourse = () => {
   const navigate = useNavigate();
   const loading = false;
 
-  const [createCourse, {data, isLoading, error, isSuccess}] = useCreateCourseMutation()
+  const [createCourse, { data, isLoading, error, isSuccess }] =
+    useCreateCourseMutation();
 
   const [input, setInput] = useState({
     title: "",
     category: "",
   });
   const changeInputHandler = (e) => {
-      setInput({ ...input, [e.target.name]: e.target.value });
-    };
-    
-    const createCourseHandler = async (e) => {
-        e.preventDefault()
-        console.log(input);
-        const result = await createCourse({title:input.title, category:input.category})
-        console.log(result);
-        if ("data" in result && result.data.success) {
-    toast.success(result.data.message);
-    // optionally reset form or navigate
-  } else if ("error" in result) {
-    toast.error(result.error?.data?.message || "Something went wrong");
-  }
-    };
+    setInput({ ...input, [e.target.name]: e.target.value });
+  };
+
+  const createCourseHandler = async (e) => {
+    e.preventDefault();
+    console.log(input);
+    const result = await createCourse({
+      title: input.title,
+      category: input.category,
+    });
+    console.log(result);
+    if ("data" in result && result.data.success) {
+      toast.success(result.data.message);
+      navigate("/admin/courses")
+      // optionally reset form or navigate
+    } else if ("error" in result) {
+      toast.error(result.error?.data?.message || "Something went wrong");
+    }
+  };
 
   return (
     <div>
@@ -61,7 +66,9 @@ const CreateCourse = () => {
           </div>
           <div>
             <Label className="text-lg">Select a category</Label>
-            <Select onValueChange={(value) => setInput({ ...input, category: value })}>
+            <Select
+              onValueChange={(value) => setInput({ ...input, category: value })}
+            >
               <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Category" />
               </SelectTrigger>

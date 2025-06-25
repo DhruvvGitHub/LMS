@@ -21,7 +21,7 @@ const courseSchema = new mongoose.Schema({
   sellingPrice: {
     type: Number,
   },
-  instructorName: {
+  creator: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
   },
