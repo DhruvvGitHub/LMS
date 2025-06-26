@@ -24,6 +24,7 @@ app.use(cors({
 app.use("/user", userRoute)
 app.use("/course", courseRoute)
 
+
 const PORT=process.env.PORT || 3000
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
