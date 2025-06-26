@@ -6,7 +6,7 @@ const lectureSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    videoURL: {
+    videoUrl: {
       type: String,
     },
     publicId: {

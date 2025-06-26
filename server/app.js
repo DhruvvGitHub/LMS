@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import userRoute from "./routes/user.route.js"
 import courseRoute from "./routes/course.route.js"
+import mediaRoute from "./routes/media.route.js"
 
 dotenv.config()
 const app = express()
@@ -23,6 +24,7 @@ app.use(cors({
 
 app.use("/user", userRoute)
 app.use("/course", courseRoute)
+app.use("/media", mediaRoute)
 
 
 const PORT=process.env.PORT || 3000

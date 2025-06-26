@@ -187,8 +187,41 @@ export const getCourseLecture = async (req, res) => {
     return res.status(200).json({
       sucess: true,
       message: "Lecture fetched successfully",
-      lectures
+      lectures,
     });
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const editLecture = async (req, res) => {
+  try {
+    const { title, isFreeForPreview, videoInfo } = req.body;
+    const courseId = req.params.id;
+    const lectureId = req.params.lectureId;
+
+    const lecture = await Lecture.findById(lectureId);
+    if (!lecture) {
+      return res.status(404).json({
+        success: false,
+        message: "Lecture not found",
+      });
+    }
+
+    const course = await Course.findById(courseId);
+    if (!course) {
+      return res.status(404).json({
+        success: false,
+        message: "Course not found",
+      });
+    }
+
+    const updatedLecture = course.lecture.push(title, isVideoFree, videoInfo)
+    return res.status(200).json({
+      success: true,
+      message: "Lecture updated successfully",
+      updatedLecture
+    })
   } catch (error) {
     console.log(error);
   }
