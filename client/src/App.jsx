@@ -11,6 +11,8 @@ import Sidebar from "./pages/admin/lecture/Sidebar";
 import Dashboard from "./pages/admin/Dashboard";
 import CourseTable from "./pages/admin/course/CourseTable";
 import EditCourse from "./pages/admin/course/EditCourse";
+import CreateLecture from "./pages/admin/lecture/CreateLecture";
+import EditLecture from "./pages/admin/lecture/EditLecture";
 
 function App() {
   const appRouter = createBrowserRouter([
@@ -55,6 +57,14 @@ function App() {
             {
               path: "courses/:id",
               element: <EditCourse />
+            },
+            {
+              path: "courses/:id/lectures",
+              element: <CreateLecture />
+            },
+            {
+              path: "courses/:id/lectures/:lectureId",
+              element: <EditLecture />
             },
           ]
         }

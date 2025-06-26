@@ -1,4 +1,5 @@
 import { Course } from "../models/course.model.js";
+import { Lecture } from "../models/lecture.model.js";
 import {
   deleteImagesFromCloudinary,
   uploadMedia,
@@ -111,9 +112,9 @@ export const editCourse = async (req, res) => {
 
 export const getCourseById = async (req, res) => {
   try {
-    const courseId = req.params.id
+    const courseId = req.params.id;
 
-    const course = await Course.findById(courseId)
+    const course = await Course.findById(courseId);
     if (!course) {
       return res.status(404).json({
         success: false,
@@ -122,11 +123,72 @@ export const getCourseById = async (req, res) => {
     }
 
     return res.status(200).json({
-        success: true,
-        message: "Course details fetched",
-        course
+      success: true,
+      message: "Course details fetched",
+      course,
+    });
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const createLecture = async (req, res) => {
+  try {
+    const { title } = req.body;
+    const courseId = req.params.id;
+    console.log(courseId);
+
+    if (!title) {
+      return res.status(400).json({
+        success: false,
+        message: "Lecture title is missing",
       });
-    
+    }
+    if (!courseId) {
+      return res.status(400).json({
+        success: false,
+        message: "courseId is missing",
+      });
+    }
+
+    const lecture = await Lecture.create({
+      title,
+    });
+    const course = await Course.findById(courseId);
+    if (course) {
+      course.lectures.push(lecture._id);
+      await course.save();
+    }
+
+    return res.status(201).json({
+      success: true,
+      message: "Lecture created successfully",
+      lecture,
+    });
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const getCourseLecture = async (req, res) => {
+  try {
+    const courseId = req.params.id;
+    console.log("courseId :", courseId);
+    const course = await Course.findById(courseId).populate("lectures");
+    console.log("course:", course);
+    if (!course) {
+      return res.status(404).json({
+        sucess: false,
+        message: "Could not find course",
+      });
+    }
+
+    const lectures = course.lectures;
+    return res.status(200).json({
+      sucess: true,
+      message: "Lecture fetched successfully",
+      lectures
+    });
   } catch (error) {
     console.log(error);
   }

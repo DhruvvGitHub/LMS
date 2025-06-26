@@ -9,6 +9,7 @@ export const courseApi = createApi({
     credentials: "include",
   }),
   endpoints: (builder) => ({
+    // course API endpoints 
     createCourse: builder.mutation({
       query: ({ title, category }) => ({
         url: "",
@@ -38,6 +39,22 @@ export const courseApi = createApi({
         method: "GET",
       }),
     }),
+
+    // Lecture API endpoints 
+    createLecture: builder.mutation({
+      query: ({title, courseId}) => ({
+        url: `/${courseId}/lecture`,
+        method: "POST",
+        body: {title}
+      })
+    }),
+    getCourseLecture: builder.query({
+      query: (courseId) => ({
+        url: `/${courseId}/lecture`,
+        method: "GET",
+      })
+    })
+
   }),
 });
 
@@ -45,5 +62,8 @@ export const {
   useCreateCourseMutation,
   useGetCreatorCourseQuery,
   useEditCourseMutation,
-  useGetCourseByIdQuery
+  useGetCourseByIdQuery,
+
+  useCreateLectureMutation,
+  useGetCourseLectureQuery
 } = courseApi;
