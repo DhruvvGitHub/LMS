@@ -9,8 +9,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
+import { useEditLectureMutation } from "@/features/api/courseApi";
 import axios from "axios";
 import React, { useState } from "react";
+import { useParams } from "react-router-dom";
 import { toast } from "sonner";
 
 const MEDIA_API = "http://localhost:3000/media";
@@ -22,6 +24,8 @@ const LectureTab = () => {
   const [mediaProgress, setMediaProgress] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [btndisable, setBtndisable] = useState(true);
+
+  const [editLecture, { data, isLoading, error }] = useEditLectureMutation();
 
   const fileChangeHandler = async (e) => {
     const file = e.target.files[0];
@@ -36,7 +40,6 @@ const LectureTab = () => {
           },
         });
 
-        console.log(res);
         if (res.data.success) {
           setUploadVideoInfo({
             videoUrl: res.data.data.url,
@@ -50,6 +53,25 @@ const LectureTab = () => {
       } finally {
         setMediaProgress(false);
       }
+    }
+  };
+
+  const params = useParams();
+  const courseId = params.id;
+  const { lectureId } = params;
+
+  const editLectureHandler = async () => {
+    const res = await editLecture({
+      title,
+      videoInfo: uploadVideoInfo,
+      courseId,
+      lectureId,
+      isFreeForPreview: isFree,
+    });
+
+    console.log(res, data);
+    if(res.data.success) {
+        toast.success(res.data.message)
     }
   };
 
@@ -70,7 +92,12 @@ const LectureTab = () => {
         <CardContent>
           <div className="flex flex-col gap-1">
             <Label className="text-lg">Title</Label>
-            <Input type="text" placeholder="Introducrtion to Javascript" />
+            <Input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              type="text"
+              placeholder="Introducrtion to Javascript"
+            />
           </div>
           <div className="my-5">
             <Label className="text-lg">
@@ -96,7 +123,13 @@ const LectureTab = () => {
               Is this video FREE
             </Label>
           </div>
-          <Button variant="custom" className="mt-4">Update</Button>
+          <Button
+            onClick={editLectureHandler}
+            variant="custom"
+            className="mt-4"
+          >
+            Update
+          </Button>
         </CardContent>
       </Card>
     </div>

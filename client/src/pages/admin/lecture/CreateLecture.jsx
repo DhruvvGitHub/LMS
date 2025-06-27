@@ -78,7 +78,7 @@ const CreateLecture = () => {
         {
             lectureLoading ? "Loading lectures" : lectureError ? <p className="text-lg text-red-400">Failed to load lectures</p> : lectureData?.lectures?.length === 0 ? <p>No lectures created yet.</p> : (
                 lectureData?.lectures?.map((lecture, index) => (
-                    <Lecture key={lecture._id} lecture={lecture} courseId={courseId} index={index} />
+                    <Lecture key={index} lecture={lecture} courseId={courseId} index={index} />
                 ))
             )
         }

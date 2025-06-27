@@ -2,6 +2,7 @@ import { Course } from "../models/course.model.js";
 import { Lecture } from "../models/lecture.model.js";
 import {
   deleteImagesFromCloudinary,
+  deleteVideosFromCloudinary,
   uploadMedia,
 } from "../utils/cloudinary.js";
 
@@ -207,6 +208,14 @@ export const editLecture = async (req, res) => {
         message: "Lecture not found",
       });
     }
+    console.log(videoInfo);
+
+    if (title) lecture.title = title;
+    if (videoInfo.videoUrl) lecture.videoUrl = videoInfo.videoUrl;
+    if (videoInfo.publicId) lecture.publicId = videoInfo.publicId;
+    if(isFreeForPreview) lecture.isFreeForPreview = isFreeForPreview
+
+    await lecture.save()
 
     const course = await Course.findById(courseId);
     if (!course) {
@@ -215,14 +224,65 @@ export const editLecture = async (req, res) => {
         message: "Course not found",
       });
     }
+    if(course && course.lectures.includes(lecture._id)){
+      course.lectures.push(lecture._id)
+      await course.save()
+    }
 
-    const updatedLecture = course.lecture.push(title, isVideoFree, videoInfo)
     return res.status(200).json({
       success: true,
       message: "Lecture updated successfully",
-      updatedLecture
-    })
+      lecture,
+    });
   } catch (error) {
     console.log(error);
   }
 };
+
+
+export const removeLecture = async(req, res) => {
+  try {
+    const {lectureId} = req.params
+    const lecture = await Lecture.findByIdAndDelete(lectureId)
+    
+    // delete lecture video from cloudinary also 
+    if(lecture.publicId) {
+      await deleteVideosFromCloudinary(lecture.publicId)
+    }
+
+    // remove lecture reference from associated course 
+    await Course.updateOne(
+      {lectures: lectureId},
+      {$pull:{lectures:lectureId}}
+    )
+
+    return res.status(200).json({
+      success: true, 
+      message: "Lecture deleted successfully"
+    })
+
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+
+export const getLectureById = async(req, res) => {
+  try {
+    const {lectureId} = req.params
+    const lecture = await Lecture.findById(lectureId)
+    if(!lecture) {
+      return res.status(200).json({
+        success: false,
+        message: "Lecture not found"
+      })
+    }
+
+    return res.status(200).json({
+      success: true, 
+      message: "Lecture fetched successfully"
+    })
+  } catch (error) {
+    console.log(error);
+  }
+}

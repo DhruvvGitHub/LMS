@@ -53,6 +53,13 @@ export const courseApi = createApi({
         url: `/${courseId}/lecture`,
         method: "GET",
       })
+    }),
+    editLecture: builder.mutation({
+      query: ({title, isFreeForPreview, videoInfo, courseId, lectureId}) => ({
+        url: `${courseId}/lecture/${lectureId}`,
+        method: "POST",
+        body: {title, isFreeForPreview, videoInfo}
+      })
     })
 
   }),
@@ -65,5 +72,6 @@ export const {
   useGetCourseByIdQuery,
 
   useCreateLectureMutation,
-  useGetCourseLectureQuery
+  useGetCourseLectureQuery,
+  useEditLectureMutation
 } = courseApi;

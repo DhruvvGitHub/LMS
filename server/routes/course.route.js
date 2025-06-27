@@ -2,7 +2,7 @@ import express from "express"
 import { getUserProfile, login, logout, register, updateProfile } from "../controllers/user.controller.js"
 import isAuthenticated from "../middlewares/isAuthenticated.js"
 import upload from "../utils/multer.js"
-import { createCourse, createLecture, editCourse, getCourseById, getCourseLecture, getCreatorCourses } from "../controllers/course.controller.js"
+import { createCourse, createLecture, editCourse, editLecture, getCourseById, getCourseLecture, getCreatorCourses, getLectureById, removeLecture } from "../controllers/course.controller.js"
 
 const router = express.Router()
 
@@ -15,5 +15,8 @@ router.route("/get/:id").get(isAuthenticated, getCourseById)
 // lecture routes 
 router.route("/:id/lecture").post(isAuthenticated, createLecture)
 router.route("/:id/lecture").get(isAuthenticated, getCourseLecture)
+router.route("/:id/lecture/:lectureId").post(isAuthenticated, editLecture)
+router.route("/lecture/:lectureId").delete(isAuthenticated, removeLecture)
+router.route("/lecture/:lectureId").get(isAuthenticated, getLectureById)
 
 export default router;
