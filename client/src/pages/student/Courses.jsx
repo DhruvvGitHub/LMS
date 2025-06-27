@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import Course from "./Course";
+import { useGetPublishedCoursesQuery } from "@/features/api/courseApi";
 
 const Courses = () => {
   const [isLoading, setisLoading] = useState(false);
-  const courses = [1, 2, 3, 4, 5, 6];
+  const {data, isLoading:publishedCourseLoading, error} = useGetPublishedCoursesQuery()
+  console.log(data);
 
   return (
     <div className="mt-8">
@@ -14,11 +16,11 @@ const Courses = () => {
         </h2>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-        {isLoading
-          ? Array.from({ length: 8 }).map((_, index) => (
+        {publishedCourseLoading
+          ? data?.courses?.map((_, index) => (
               <CourseSkeleton key={index} />
             ))
-          : courses.map((course, index) => <Course key={index} buttonText="Buy now" />)}
+          : data?.courses?.map((course, index) => <Course key={index} course={course} buttonText="Buy now" />)}
       </div>
     </div>
   );

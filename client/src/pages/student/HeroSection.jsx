@@ -26,7 +26,7 @@ const HeroSection = () => {
       </div>
       <div className="flex items-center">
         <Input onChange={(e) => setsearchCourse(e.target.vlaue)} placeholder="Search latest courses" className="w-2xs sm:w-sm md:w-lg rounded-r-none border-r-0 outline-none dark:bg-zinc-600 focus:outline-none focus:ring-0 focus:border-none" />
-        <Button onClick={searchCourseHandler} variant="outline" className="bg-gradient-to-r from-purple-500 via-zinc-800 to-pink-600 text-white hover:text-white">Search</Button>
+        <Button onClick={searchCourseHandler} variant="custom">Search</Button>
       </div>
       <div>
         <Button variant="outline" className="mt-4 bg-gradient-to-r from-purple-500 via-zinc-800 to-pink-600 text-white hover:text-white">Explore All Courses</Button>

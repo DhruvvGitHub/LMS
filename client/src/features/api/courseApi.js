@@ -25,6 +25,12 @@ export const courseApi = createApi({
       }),
       providesTags: ["Refetch_Creator_Course"],
     }),
+    getPublishedCourses: builder.query({
+      query: () => ({
+        url: "/published-courses",
+        method: "GET"
+      })
+    }),
     editCourse: builder.mutation({
       query: ({ formData, courseId }) => ({
         url: `/edit/${courseId}`,
@@ -46,6 +52,7 @@ export const courseApi = createApi({
       }),
     }),
 
+
     // Lecture API endpoints
     createLecture: builder.mutation({
       query: ({ title, courseId }) => ({
@@ -53,6 +60,7 @@ export const courseApi = createApi({
         method: "POST",
         body: { title },
       }),
+      invalidatesTags: ["Refetch_Creator_Course"]
     }),
     getCourseLecture: builder.query({
       query: (courseId) => ({
@@ -67,7 +75,7 @@ export const courseApi = createApi({
         method: "POST",
         body: { title, isFreeForPreview, videoInfo },
       }),
-      invalidatesTags: ["Refetch_Lecture"],
+      invalidatesTags: ["Refetch_Lecture", "Refetch_Creator_Course"],
     }),
     removeLecture: builder.mutation({
       query: (lectureId) => ({
@@ -87,6 +95,7 @@ export const courseApi = createApi({
 
 export const {
   useCreateCourseMutation,
+  useGetPublishedCoursesQuery,
   useGetCreatorCourseQuery,
   useEditCourseMutation,
   useGetCourseByIdQuery,

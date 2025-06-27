@@ -2,11 +2,13 @@ import React, { useState } from 'react'
 import { Skeleton } from "@/components/ui/skeleton"
 import Course from './Course'
 import { Button } from '@/components/ui/button'
+import { useNavigate } from 'react-router-dom'
 
 const MyLearning = () => {
 
     const [isLoading, setIsLoading] = useState(false)
-    const myLearningCourses = [1,2,3,34,5]
+    const navigate = useNavigate()
+    const myLearningCourses = []
 
   return (
     <div className='w-full'>
@@ -15,13 +17,13 @@ const MyLearning = () => {
             {
                 isLoading ? Array.from({length:8}).map((_, index) => (
                     <MyLearningSkeleton key={index} />
-                ) )  : myLearningCourses.length === 0 ? 
+                ) )  : myLearningCourses?.length === 0 ? 
                     <div className='w-full col-span-full mt-8 flex flex-col items-center'>
                 <p className='text-center text-lg md:text-xl lg:text-2xl text-zinc-500'>You are not enrolled in any course</p>
-                <Button variant="outline" className="w-fit mt-4 bg-gradient-to-r from-purple-500 via-zinc-800 to-pink-600 text-white hover:text-white">Explore All Courses</Button>
+                <Button onClick={()=> navigate("/")} variant="outline" className="w-fit mt-4 bg-gradient-to-r from-purple-500 via-zinc-800 to-pink-600 text-white hover:text-white">Explore All Courses</Button>
                     </div>
              : (
-                     myLearningCourses.map((course, index) => (
+                     myLearningCourses?.map((course, index) => (
                     <Course key={index} buttonText="Learn now" />
                 )
                 ))

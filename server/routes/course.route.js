@@ -2,12 +2,13 @@ import express from "express"
 import { getUserProfile, login, logout, register, updateProfile } from "../controllers/user.controller.js"
 import isAuthenticated from "../middlewares/isAuthenticated.js"
 import upload from "../utils/multer.js"
-import { createCourse, createLecture, editCourse, editLecture, getCourseById, getCourseLecture, getCreatorCourses, getLectureById, removeLecture, togglePublishCourse } from "../controllers/course.controller.js"
+import { createCourse, createLecture, editCourse, editLecture, getCourseById, getCourseLecture, getCreatorCourses, getLectureById, getPublishedCourse, removeLecture, togglePublishCourse } from "../controllers/course.controller.js"
 
 const router = express.Router()
 
 // couse routes 
 router.route("/").post(isAuthenticated, createCourse)
+router.route("/published-courses").get(isAuthenticated, getPublishedCourse)
 router.route("/get").get(isAuthenticated, getCreatorCourses)
 router.route("/edit/:id").put(isAuthenticated, upload.single("courseThumbnail"), editCourse)
 router.route("/get/:id").get(isAuthenticated, getCourseById)

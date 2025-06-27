@@ -29,7 +29,7 @@ const courseSchema = new mongoose.Schema({
     type: String,
     enum: ["beginner", "intermediate", "professional"],
   },
-  thubnail: {
+  courseThumbnail: {
     type: String,
   },
   enrolledStudents: [

@@ -30,6 +30,29 @@ export const createCourse = async (req, res) => {
   }
 };
 
+
+export const getPublishedCourse = async(_, res) => {
+  try {
+    const courses = await Course.find({isPublished: true}).populate({path: "creator", select:"name photoUrl"})
+    console.log(courses);
+    if(!courses) {
+      return res.status(404).json({
+        success: false,
+        message: "Course not found"
+      })
+    }
+
+    return res.status(200).json({
+        success: true,
+        message: "Courses fetched successfully",
+        courses
+      })
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+
 export const getCreatorCourses = async (req, res) => {
   try {
     const creatorId = req.userId;
@@ -131,6 +154,38 @@ export const getCourseById = async (req, res) => {
   }
 };
 
+// publish unpublish course logic
+export const togglePublishCourse = async (req, res) => {
+  try {
+    const courseId = req.params.id;
+    const { publish } = req.query; // true or false
+
+    const course = await Course.findById(courseId);
+    if (!course) {
+      return res.status(404).json({
+        success: false,
+        message: "Course not found",
+      });
+    }
+
+    // update publish status based on query
+    course.isPublished = publish === "true";
+    await course.save();
+
+    const statusMessage = course.isPublished ? "published" : "unpublished";
+    return res.status(200).json({
+      success: true,
+      message: `Course is ${statusMessage}`,
+    });
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+
+
+
+// lecture controllers
 export const createLecture = async (req, res) => {
   try {
     const { title } = req.body;
@@ -209,10 +264,10 @@ export const editLecture = async (req, res) => {
     if (videoInfo?.videoUrl) lecture.videoUrl = videoInfo.videoUrl;
     if (videoInfo?.publicId) lecture.publicId = videoInfo.publicId;
     if (typeof isFreeForPreview !== "undefined") {
-  lecture.isFreeForPreview = isFreeForPreview;
-}
+      lecture.isFreeForPreview = isFreeForPreview;
+    }
 
-    await lecture.save()
+    await lecture.save();
 
     const course = await Course.findById(courseId);
     if (!course) {
@@ -236,80 +291,48 @@ export const editLecture = async (req, res) => {
   }
 };
 
-
-export const removeLecture = async(req, res) => {
+export const removeLecture = async (req, res) => {
   try {
-    const {lectureId} = req.params
+    const { lectureId } = req.params;
     const lecture = await Lecture.findByIdAndDelete(lectureId);
-    
-    // delete lecture video from cloudinary also 
-    if(lecture.publicId) {
-      await deleteVideosFromCloudinary(lecture.publicId)
+
+    // delete lecture video from cloudinary also
+    if (lecture.publicId) {
+      await deleteVideosFromCloudinary(lecture.publicId);
     }
 
-    // remove lecture reference from associated course 
+    // remove lecture reference from associated course
     await Course.updateOne(
-      {lectures: lectureId},
-      {$pull:{lectures:lectureId}}
-    )
+      { lectures: lectureId },
+      { $pull: { lectures: lectureId } }
+    );
 
     return res.status(200).json({
-      success: true, 
-      message: "Lecture deleted successfully"
-    })
-
+      success: true,
+      message: "Lecture deleted successfully",
+    });
   } catch (error) {
     console.log(error);
   }
-}
+};
 
-
-export const getLectureById = async(req, res) => {
+export const getLectureById = async (req, res) => {
   try {
-    const {lectureId} = req.params
-    const lecture = await Lecture.findById(lectureId)
-    if(!lecture) {
+    const { lectureId } = req.params;
+    const lecture = await Lecture.findById(lectureId);
+    if (!lecture) {
       return res.status(200).json({
         success: false,
-        message: "Lecture not found"
-      })
+        message: "Lecture not found",
+      });
     }
 
     return res.status(200).json({
-      success: true, 
+      success: true,
       message: "Lecture fetched successfully",
-      lecture
-    })
+      lecture,
+    });
   } catch (error) {
     console.log(error);
   }
-}
-
-
-// publish unpublish course logic 
-export const togglePublishCourse = async(req, res) => {
-  try {
-    const courseId = req.params.id
-    const {publish} = req.query // true or false
-
-    const course = await Course.findById(courseId)
-    if(!course) {
-      return res.status(404).json({
-      success: false, 
-      message: "Course not found",
-    })
-    }
-
-    // update publish status based on query 
-    course.isPublished = publish === "true"
-    await course.save()
-
-    const statusMessage = course.isPublished ? "published" : "unpublished"
-    return res.status(200).json({
-      success: true, 
-      message: `Course is ${statusMessage}`,
-    })
-   } catch (error) {
-    console.log(error);
-  }
-}
+};
