@@ -65,6 +65,7 @@ export const courseApi = createApi({
   }),
 });
 
+
 export const {
   useCreateCourseMutation,
   useGetCreatorCourseQuery,
