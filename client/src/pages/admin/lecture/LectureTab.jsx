@@ -9,10 +9,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
-import { useEditLectureMutation } from "@/features/api/courseApi";
+import {
+  useEditLectureMutation,
+  useGetLectureByIdQuery,
+  useRemoveLectureMutation,
+} from "@/features/api/courseApi";
 import axios from "axios";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { PulseLoader } from "react-spinners";
 import { toast } from "sonner";
 
 const MEDIA_API = "http://localhost:3000/media";
@@ -25,7 +30,29 @@ const LectureTab = () => {
   const [uploadProgress, setUploadProgress] = useState(0);
   const [btndisable, setBtndisable] = useState(true);
 
-  const [editLecture, { data, isLoading, error }] = useEditLectureMutation();
+  const params = useParams();
+  const courseId = params.id;
+  const { lectureId } = params;
+
+  const [editLecture, { data, isLoading: updateLoading, error }] =
+    useEditLectureMutation();
+
+  const [
+    removeLecture,
+    { data: removeLectureData, isLoading: removeLectureLoading },
+  ] = useRemoveLectureMutation();
+
+  const { data: lectureData } = useGetLectureByIdQuery(lectureId);
+  console.log(lectureData);
+  const lecture = lectureData?.lecture;
+
+  useEffect(() => {
+    if (lecture) {
+      setTitle(lecture.title);
+      setisFree(lecture.isFreeForPreview)
+      setUploadVideoInfo(lecture.videoInfo);
+    }
+  }, [lecture]);
 
   const fileChangeHandler = async (e) => {
     const file = e.target.files[0];
@@ -56,10 +83,6 @@ const LectureTab = () => {
     }
   };
 
-  const params = useParams();
-  const courseId = params.id;
-  const { lectureId } = params;
-
   const editLectureHandler = async () => {
     const res = await editLecture({
       title,
@@ -70,8 +93,26 @@ const LectureTab = () => {
     });
 
     console.log(res, data);
-    if(res.data.success) {
-        toast.success(res.data.message)
+    if (res.data.success) {
+      toast.success(res.data.message);
+    }
+    if (!res.data.success) {
+      toast.success(res.data.error.message);
+    }
+  };
+
+  const removeLectureHandler = async () => {
+    try {
+      const res = await removeLecture(lectureId);
+      console.log(res);
+      if (res.data.success) {
+        toast.success(res.data.message);
+      }
+      if (!res.data.success) {
+        toast.success(res.error.message);
+      }
+    } catch (error) {
+      console.log(error);
     }
   };
 
@@ -86,7 +127,16 @@ const LectureTab = () => {
             </CardDescription>
           </div>
           <div>
-            <Button variant="destructive">Remove lecture</Button>
+            <Button onClick={removeLectureHandler} variant="destructive">
+              {removeLectureLoading ? (
+                <div className="flex items-center gap-2">
+                  <PulseLoader size="12px" color="white" />
+                  <h5>Please wait</h5>
+                </div>
+              ) : (
+                "Remove Lecture"
+              )}
+            </Button>
           </div>
         </CardHeader>
         <CardContent>
@@ -118,7 +168,12 @@ const LectureTab = () => {
             )}
           </div>
           <div className="flex items-center space-x-2">
-            <Switch id="isVideoFree" />
+            <Switch
+              checked={isFree}
+              onCheckedChange={(val) => setisFree(val)}
+              id="isVideoFree"
+            />
+
             <Label className="text-lg" htmlFor="isVideoFree">
               Is this video FREE
             </Label>
@@ -128,7 +183,14 @@ const LectureTab = () => {
             variant="custom"
             className="mt-4"
           >
-            Update
+            {updateLoading ? (
+              <div className="flex items-center gap-2">
+                <PulseLoader size="12px" color="white" />
+                <h5>Please wait</h5>
+              </div>
+            ) : (
+              "Update"
+            )}
           </Button>
         </CardContent>
       </Card>

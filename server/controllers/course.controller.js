@@ -66,7 +66,6 @@ export const editCourse = async (req, res) => {
     const thumbnail = req.file;
 
     const courseId = req.params.id;
-    console.log(courseId);
     let course = await Course.findById(courseId);
 
     if (!course) {
@@ -99,7 +98,6 @@ export const editCourse = async (req, res) => {
     course = await Course.findByIdAndUpdate(courseId, updatedData, {
       new: true,
     });
-    console.log(course);
 
     return res.status(200).json({
       success: true,
@@ -137,7 +135,6 @@ export const createLecture = async (req, res) => {
   try {
     const { title } = req.body;
     const courseId = req.params.id;
-    console.log(courseId);
 
     if (!title) {
       return res.status(400).json({
@@ -174,9 +171,7 @@ export const createLecture = async (req, res) => {
 export const getCourseLecture = async (req, res) => {
   try {
     const courseId = req.params.id;
-    console.log("courseId :", courseId);
     const course = await Course.findById(courseId).populate("lectures");
-    console.log("course:", course);
     if (!course) {
       return res.status(404).json({
         sucess: false,
@@ -202,18 +197,20 @@ export const editLecture = async (req, res) => {
     const lectureId = req.params.lectureId;
 
     const lecture = await Lecture.findById(lectureId);
+
     if (!lecture) {
       return res.status(404).json({
         success: false,
         message: "Lecture not found",
       });
     }
-    console.log(videoInfo);
 
     if (title) lecture.title = title;
-    if (videoInfo.videoUrl) lecture.videoUrl = videoInfo.videoUrl;
-    if (videoInfo.publicId) lecture.publicId = videoInfo.publicId;
-    if(isFreeForPreview) lecture.isFreeForPreview = isFreeForPreview
+    if (videoInfo?.videoUrl) lecture.videoUrl = videoInfo.videoUrl;
+    if (videoInfo?.publicId) lecture.publicId = videoInfo.publicId;
+    if (typeof isFreeForPreview !== "undefined") {
+  lecture.isFreeForPreview = isFreeForPreview;
+}
 
     await lecture.save()
 
@@ -224,9 +221,9 @@ export const editLecture = async (req, res) => {
         message: "Course not found",
       });
     }
-    if(course && course.lectures.includes(lecture._id)){
-      course.lectures.push(lecture._id)
-      await course.save()
+    if (course && !course.lectures.includes(lecture._id)) {
+      course.lectures.push(lecture._id);
+      await course.save();
     }
 
     return res.status(200).json({
@@ -243,7 +240,7 @@ export const editLecture = async (req, res) => {
 export const removeLecture = async(req, res) => {
   try {
     const {lectureId} = req.params
-    const lecture = await Lecture.findByIdAndDelete(lectureId)
+    const lecture = await Lecture.findByIdAndDelete(lectureId);
     
     // delete lecture video from cloudinary also 
     if(lecture.publicId) {
@@ -280,9 +277,39 @@ export const getLectureById = async(req, res) => {
 
     return res.status(200).json({
       success: true, 
-      message: "Lecture fetched successfully"
+      message: "Lecture fetched successfully",
+      lecture
     })
   } catch (error) {
+    console.log(error);
+  }
+}
+
+
+// publish unpublish course logic 
+export const togglePublishCourse = async(req, res) => {
+  try {
+    const courseId = req.params.id
+    const {publish} = req.query // true or false
+
+    const course = await Course.findById(courseId)
+    if(!course) {
+      return res.status(404).json({
+      success: false, 
+      message: "Course not found",
+    })
+    }
+
+    // update publish status based on query 
+    course.isPublished = publish === "true"
+    await course.save()
+
+    const statusMessage = course.isPublished ? "published" : "unpublished"
+    return res.status(200).json({
+      success: true, 
+      message: `Course is ${statusMessage}`,
+    })
+   } catch (error) {
     console.log(error);
   }
 }

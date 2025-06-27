@@ -3,13 +3,13 @@ const BASE_API = "http://localhost:3000/course";
 
 export const courseApi = createApi({
   reducerPath: "courseApi",
-  tagTypes: ["Refetch_Creator_Course"],
+  tagTypes: ["Refetch_Creator_Course", "Refetch_Lecture"],
   baseQuery: fetchBaseQuery({
     baseUrl: BASE_API,
     credentials: "include",
   }),
   endpoints: (builder) => ({
-    // course API endpoints 
+    // course API endpoints
     createCourse: builder.mutation({
       query: ({ title, category }) => ({
         url: "",
@@ -39,32 +39,51 @@ export const courseApi = createApi({
         method: "GET",
       }),
     }),
+    publishCourse: builder.mutation({
+      query: ({courseId, query}) => ({
+        url: `/${courseId}/?publish=${query}`,
+        method: "PUT",
+      }),
+    }),
 
-    // Lecture API endpoints 
+    // Lecture API endpoints
     createLecture: builder.mutation({
-      query: ({title, courseId}) => ({
+      query: ({ title, courseId }) => ({
         url: `/${courseId}/lecture`,
         method: "POST",
-        body: {title}
-      })
+        body: { title },
+      }),
     }),
     getCourseLecture: builder.query({
       query: (courseId) => ({
         url: `/${courseId}/lecture`,
         method: "GET",
-      })
+      }),
+      providesTags: ["Refetch_Lecture"],
     }),
     editLecture: builder.mutation({
-      query: ({title, isFreeForPreview, videoInfo, courseId, lectureId}) => ({
+      query: ({ title, isFreeForPreview, videoInfo, courseId, lectureId }) => ({
         url: `${courseId}/lecture/${lectureId}`,
         method: "POST",
-        body: {title, isFreeForPreview, videoInfo}
+        body: { title, isFreeForPreview, videoInfo },
+      }),
+      invalidatesTags: ["Refetch_Lecture"],
+    }),
+    removeLecture: builder.mutation({
+      query: (lectureId) => ({
+        url: `/lecture/${lectureId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Refetch_Lecture"],
+    }),
+    getLectureById: builder.query({
+      query: (lectureId) => ({
+        url: `/lecture/${lectureId}`,
+        method: "GET"
       })
     })
-
   }),
 });
-
 
 export const {
   useCreateCourseMutation,
@@ -74,5 +93,7 @@ export const {
 
   useCreateLectureMutation,
   useGetCourseLectureQuery,
-  useEditLectureMutation
+  useEditLectureMutation,
+  useRemoveLectureMutation,
+  useGetLectureByIdQuery
 } = courseApi;

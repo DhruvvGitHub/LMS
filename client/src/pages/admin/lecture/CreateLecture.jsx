@@ -26,18 +26,19 @@ const CreateLecture = () => {
   const [createLecture, {data, isLoading, error}] = useCreateLectureMutation()
   const {data:lectureData, error:lectureError, isLoading:lectureLoading, refetch} = useGetCourseLectureQuery(courseId)
 
-  const createLectureHandler = async (e) => {
-    e.preventDefault()
-    const result = await createLecture({title, courseId})
-    console.log(result);
-    if(result.data.success) {
-        toast.success(result.data.message)
-    } if(error) {
-        toast.error(result.error.data.message)
-    }
+const createLectureHandler = async (e) => {
+  e.preventDefault();
+  const result = await createLecture({ title, courseId });
 
-    refetch()
+  if (result?.data?.success) {
+    toast.success(result.data.message);
+  } else if (result?.error) {
+    toast.error(result.error.data?.message || "Something went wrong");
   }
+
+  refetch();
+};
+
 
   return (
     <div>
