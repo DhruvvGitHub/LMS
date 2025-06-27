@@ -7,8 +7,8 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 export const createCheckoutSession = async (req, res) => {
   try {
-    const userId = req.id;
-    const courseId = req.params.id;
+    const userId = req.userId;
+    const courseId = req.body.courseId;
 
     const course = await Course.findById(courseId);
     if (!course) {
@@ -34,10 +34,10 @@ export const createCheckoutSession = async (req, res) => {
           price_data: {
             currency: "inr",
             product_data: {
-              name: course.courseTitle,
+              name: course.title,
               images: [course.courseThumbnail],
             },
-            unit_amount: course.coursePrice * 100, // Amount in paise (lowest denomination)
+            unit_amount: course.sellingPrice * 100, // Amount in paise (lowest denomination)
           },
           quantity: 1,
         },

@@ -11,9 +11,9 @@ export const purchaseApi = createApi({
   endpoints: (builder) => ({
     createCheckoutSession: builder.mutation({
       query: (courseId) => ({
-        url: `/checkout/create-checkout-session`, // assuming you send courseId in params
+        url: "/checkout/create-checkout-session",
         method: "POST",
-        body: {courseId}
+        body: { courseId }
       }),
     }),
   }),

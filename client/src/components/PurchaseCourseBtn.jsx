@@ -8,18 +8,14 @@ const PurchaseCourseBtn = ({ courseId }) => {
   const [createCheckoutSession, { data, isLoading, isSuccess, isError }] =
     useCreateCheckoutSessionMutation();
 
-  const purchaseCourseHandler = async () => {
-    const res = await createCheckoutSession(courseId);
-    console.log(res);
-    if (isSuccess) {
-      if (data?.url) {
-        window.location.href = data.url;
-      }
-      if(isError) {
-        toast.error(res.error.data.message)
-      }
-    }
-  };
+const purchaseCourseHandler = async () => {
+  const res = await createCheckoutSession(courseId);
+  if (res?.data?.url) {
+    window.location.href = res.data.url;
+  } else if (res?.error?.data?.message) {
+    toast.error(res.error.data.message);
+  }
+};
 
   return (
     <Button
