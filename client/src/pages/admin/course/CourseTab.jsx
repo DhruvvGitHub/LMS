@@ -101,7 +101,7 @@ const CourseTab = () => {
 
   const publishStatusHandler = async (action) => {
     try {
-      const res = await publishCourse({ courseId, query: action });
+      const res = await publishCourse({ courseId, publishStatus: action });
       if (res.data) {
         refetch();
         toast.success(res.data.message);

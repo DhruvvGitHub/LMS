@@ -40,8 +40,8 @@ export const courseApi = createApi({
       }),
     }),
     publishCourse: builder.mutation({
-      query: ({courseId, query}) => ({
-        url: `/${courseId}/?publish=${query}`,
+      query: ({courseId, publishStatus}) => ({
+        url: `/${courseId}/?publish=${publishStatus}`,
         method: "PUT",
       }),
     }),
