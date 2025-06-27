@@ -8,12 +8,17 @@ import {
   CardHeader,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { useCreateCheckoutSessionMutation } from "@/features/api/purchaseApi";
 import { Info, Lock, PlayCircle } from "lucide-react";
 import React from "react";
+import { useParams } from "react-router-dom";
 
 const CourseDetails = () => {
   const courselock = true;
-  const purchaseCourse = true;
+  const purchaseCourse = false;
+  const params= useParams()
+  const courseId = params.id
+
   return (
     <div>
       <div>
@@ -78,7 +83,7 @@ const CourseDetails = () => {
                 {purchaseCourse ? (
                   <Button variant="custom">Continue course</Button>
                 ) : (
-                  <PurchaseCourseBtn />
+                  <PurchaseCourseBtn courseId={courseId} />
                 )}
               </CardFooter>
             </Card>

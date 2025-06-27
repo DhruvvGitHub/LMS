@@ -14,6 +14,7 @@ import EditCourse from "./pages/admin/course/EditCourse";
 import CreateLecture from "./pages/admin/lecture/CreateLecture";
 import EditLecture from "./pages/admin/lecture/EditLecture";
 import CourseDetails from "./pages/student/CourseDetails";
+import CourseProgress from "./pages/student/CourseProgress";
 
 function App() {
   const appRouter = createBrowserRouter([
@@ -41,6 +42,10 @@ function App() {
         {
           path: "/course-detail/:id",
           element: <CourseDetails />
+        },
+        {
+          path: "/course-progress/:id",
+          element: <CourseProgress />
         },
         // admin routes start from here 
         {

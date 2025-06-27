@@ -7,6 +7,7 @@ import cors from "cors";
 import userRoute from "./routes/user.route.js"
 import courseRoute from "./routes/course.route.js"
 import mediaRoute from "./routes/media.route.js"
+import purchaseRoute from "./routes/purchaseCourse.route.js"
 
 dotenv.config()
 const app = express()
@@ -25,6 +26,7 @@ app.use(cors({
 app.use("/user", userRoute)
 app.use("/course", courseRoute)
 app.use("/media", mediaRoute)
+app.use("/purchase", purchaseRoute)
 
 
 const PORT=process.env.PORT || 3000
