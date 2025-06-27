@@ -22,6 +22,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import {
   useEditCourseMutation,
   useGetCourseByIdQuery,
+  usePublishCourseMutation,
 } from "@/features/api/courseApi";
 import { toast } from "sonner";
 import LoadingScreen from "@/components/loader/LoadingScreen";
@@ -34,8 +35,14 @@ const CourseTab = () => {
 
   const [editCourse, { data, isLoading, error, isSuccess }] =
     useEditCourseMutation();
-  const { data: courseByIdData, isLoading: courseByIdLoading } =
-    useGetCourseByIdQuery(courseId);
+
+  const {
+    data: courseByIdData,
+    isLoading: courseByIdLoading,
+    refetch,
+  } = useGetCourseByIdQuery(courseId);
+
+  const [publishCourse] = usePublishCourseMutation();
 
   const [previewThumbnail, setPreviewThumbnail] = useState(null);
 
@@ -83,12 +90,24 @@ const CourseTab = () => {
     formData.append("courseThumbnail", input.courseThumbnail);
     const result = await editCourse({ formData, courseId });
 
-    navigate("/admin/courses")
+    navigate("/admin/courses");
 
     if (result?.data?.success) {
       toast.success(data?.message || "Course updated successfully");
     } else {
       toast.error(error?.data?.message || "Could not update course");
+    }
+  };
+
+  const publishStatusHandler = async (action) => {
+    try {
+      const res = await publishCourse({ courseId, query: action });
+      if (res.data) {
+        refetch();
+        toast.success(res.data.message);
+      }
+    } catch (error) {
+      console.log(error);
     }
   };
 
@@ -120,7 +139,16 @@ const CourseTab = () => {
           </div>
           <div className="flex gap-2">
             <Button variant="outline">Remove Course</Button>
-            <Button>Publish</Button>
+            <Button
+            disabled={courseByIdData?.course?.lectures.length === 0}
+              onClick={() =>
+                publishStatusHandler(
+                  courseByIdData?.course?.isPublished ? "false" : "true"
+                )
+              }
+            >
+              {courseByIdData?.course?.isPublished ? "Unpublish" : "Publish"}
+            </Button>
           </div>
         </CardHeader>
         <CardContent>
@@ -159,7 +187,7 @@ const CourseTab = () => {
                 <div>
                   <Label className="text-lg">Category</Label>
                   <Select
-                  value={input.category} 
+                    value={input.category}
                     onValueChange={(value) =>
                       changeSelectHandler("category", value)
                     }
@@ -180,7 +208,7 @@ const CourseTab = () => {
                 <div>
                   <Label className="text-lg">Difficulty Level</Label>
                   <Select
-                   value={input.difficultyLevel} 
+                    value={input.difficultyLevel}
                     onValueChange={(value) =>
                       changeSelectHandler("difficultyLevel", value)
                     }

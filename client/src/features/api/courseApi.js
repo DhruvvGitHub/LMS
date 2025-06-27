@@ -90,7 +90,9 @@ export const {
   useGetCreatorCourseQuery,
   useEditCourseMutation,
   useGetCourseByIdQuery,
+  usePublishCourseMutation,
 
+  // lecture 
   useCreateLectureMutation,
   useGetCourseLectureQuery,
   useEditLectureMutation,
