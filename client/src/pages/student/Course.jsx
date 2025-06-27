@@ -2,10 +2,12 @@ import { Card, CardContent } from '@/components/ui/card'
 import React from 'react'
 import { Badge } from "@/components/ui/badge"
 import { Button } from '@/components/ui/button'
+import { Link } from 'react-router-dom'
 
 const Course = ({course, buttonText}) => {
   return (
     <div className='cursor-pointer'>
+        <Link to={`/course-detail/${course._id}`}>
         <Card className="p-0 pb-4 overflow-hidde">
             <img src={course?.courseThumbnail} alt="course thumbnail" />
             <CardContent>
@@ -27,7 +29,7 @@ const Course = ({course, buttonText}) => {
             <Button variant="outline" className="w-fit bg-gradient-to-r from-purple-500 via-zinc-800 to-pink-600 text-white hover:text-white">{buttonText}</Button>
                 </div>
         </CardContent>
-        </Card>
+        </Card></Link>
     </div>
   )
 }
