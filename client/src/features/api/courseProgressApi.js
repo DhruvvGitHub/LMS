@@ -1,4 +1,4 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query";
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 const COURSE_PROGRESS_API = "http://localhost:3000/progress";
 
 export const courseProgressApi = createApi({
@@ -16,9 +16,8 @@ export const courseProgressApi = createApi({
     }),
     updateLectureProgress: builder.mutation({
       query: ({courseId, lectureId}) => ({
-        url: `/${courseId}/lectures/${lectureId}`,
+        url: `/${courseId}/lecture/${lectureId}/view`,
         method: "POST",
-        // body: {courseId, lectureId}
       }),
     }),
     completeCourse: builder.mutation({
