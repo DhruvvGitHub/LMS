@@ -1,6 +1,8 @@
 import Stripe from "stripe"; // ✅ fix here
 import { Course } from "../models/course.model.js";
 import { CoursePurchase } from "../models/purchasedCourse.model.js";
+import { Lecture } from "../models/lecture.model.js";
+import { User } from "../models/user.model.js";
 
 // ✅ now this will not conflict
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
@@ -73,7 +75,6 @@ export const createCheckoutSession = async (req, res) => {
   }
 };
 
-
 export const stripeWebhook = async (req, res) => {
   let event;
 
@@ -141,4 +142,56 @@ export const stripeWebhook = async (req, res) => {
     }
   }
   res.status(200).send();
+};
+
+export const getCourseDetailsWithPurchaseStatus = async (req, res) => {
+  try {
+    const courseId = req.params.courseId;
+    const userId = req.userId;
+
+    console.log(courseId, userId);
+
+    const course = await Course.findById(courseId)
+      .populate({ path: "creator" })
+      .populate({ path: "lectures" });
+    if (!course) {
+      return res.status(404).json({
+        success: false,
+        message: "Course not found",
+      });
+    }
+
+
+    const purchased = await CoursePurchase.findOne({ userId, courseId });
+    return res.status(200).json({
+      success: true,
+      message: "Course is purchased",
+      course,
+      purchased: !!purchased,
+    });
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const getAllPurchasedCourses = async (req, res) => {
+  try {
+    const purchasedCourses = await CoursePurchase.find({
+      status: "completed",
+    }).populate("courseId");
+    if (!purchasedCourses) {
+      return res.status(404).json({
+        success: false,
+        message: "Courses not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Purchased courses fetched",
+      purchasedCourses,
+    });
+  } catch (error) {
+    console.log(error);
+  }
 };
