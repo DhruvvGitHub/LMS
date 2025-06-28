@@ -33,7 +33,7 @@ const CourseDetails = () => {
 
   const handleContinueCourse = () => {
     if(purchased) {
-      navigate
+      navigate(`/course-progress/${courseId}`)
     }
   }
 
