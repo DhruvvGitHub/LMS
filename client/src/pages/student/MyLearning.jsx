@@ -3,13 +3,15 @@ import { Skeleton } from "@/components/ui/skeleton"
 import Course from './Course'
 import { Button } from '@/components/ui/button'
 import { useNavigate } from 'react-router-dom'
+import { useLoadUserQuery } from '@/features/api/authApi'
 
 const MyLearning = () => {
 
-    const [isLoading, setIsLoading] = useState(false)
+    // const [isLoading, setIsLoading] = useState(false)
     const navigate = useNavigate()
-    const myLearningCourses = []
-
+    const {data, isLoading} = useLoadUserQuery()
+    const myLearning = data?.user?.enrolledCourses
+    console.log(data?.user?.enrolledCourses);
   return (
     <div className='w-full'>
         <h2 className='text-xl md:text-2xl font-semibold'>All your purchased courses</h2>
@@ -17,14 +19,14 @@ const MyLearning = () => {
             {
                 isLoading ? Array.from({length:8}).map((_, index) => (
                     <MyLearningSkeleton key={index} />
-                ) )  : myLearningCourses?.length === 0 ? 
+                ) )  : myLearning.length === 0 ? 
                     <div className='w-full col-span-full mt-8 flex flex-col items-center'>
                 <p className='text-center text-lg md:text-xl lg:text-2xl text-zinc-500'>You are not enrolled in any course</p>
                 <Button onClick={()=> navigate("/")} variant="outline" className="w-fit mt-4 bg-gradient-to-r from-purple-500 via-zinc-800 to-pink-600 text-white hover:text-white">Explore All Courses</Button>
                     </div>
              : (
-                     myLearningCourses?.map((course, index) => (
-                    <Course key={index} buttonText="Learn now" />
+                     myLearning.map((course, index) => (
+                    <Course key={index} course={course} buttonText="Continue course" />
                 )
                 ))
             }

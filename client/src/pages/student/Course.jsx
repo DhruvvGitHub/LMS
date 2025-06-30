@@ -5,9 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
 const Course = ({ course, buttonText }) => {
+    console.log(course?.title);
   return (
     <div className="cursor-pointer">
-      <Link to={`/course-detail/${course._id}`}>
+      <Link to={`/course-detail/${course?._id}`}>
         <Card className="p-0 pb-4 overflow-hidden">
           <img src={course?.courseThumbnail} className="w-full h-48 object-cover" alt="course thumbnail" />
           <CardContent>
