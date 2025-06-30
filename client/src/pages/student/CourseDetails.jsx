@@ -29,16 +29,16 @@ const CourseDetails = () => {
   const course = data?.course;
   const purchased = data?.purchased;
   console.log(course);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const handleContinueCourse = () => {
-    if(purchased) {
-      navigate(`/course-progress/${courseId}`)
+    if (purchased) {
+      navigate(`/course-progress/${courseId}`);
     }
-  }
+  };
 
   return (
-    <div className="">
+    <div>
       <div>
         <div className="flex flex-col gap-3 bg-linear-to-r from-purple-500 via-zinc-700 to-pink-500 text-white px-4 py-8">
           <div>
@@ -108,7 +108,9 @@ const CourseDetails = () => {
               </CardContent>
               <CardFooter>
                 {purchased ? (
-                  <Button onClick={handleContinueCourse} variant="custom">Continue course</Button>
+                  <Button onClick={handleContinueCourse} variant="custom">
+                    Continue course
+                  </Button>
                 ) : (
                   <PurchaseCourseBtn courseId={courseId} />
                 )}

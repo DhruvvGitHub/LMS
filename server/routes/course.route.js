@@ -8,7 +8,7 @@ const router = express.Router()
 
 // couse routes 
 router.route("/").post(isAuthenticated, createCourse)
-router.route("/published-courses").get(isAuthenticated, getPublishedCourse)
+router.route("/published-courses").get(getPublishedCourse)
 router.route("/get").get(isAuthenticated, getCreatorCourses)
 router.route("/edit/:id").put(isAuthenticated, upload.single("courseThumbnail"), editCourse)
 router.route("/get/:id").get(isAuthenticated, getCourseById)

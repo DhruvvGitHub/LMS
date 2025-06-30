@@ -31,8 +31,8 @@ const HeroSection = () => {
         </p>
       </div>
       <div className="flex items-center">
-        <Input onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search latest courses" className="w-2xs sm:w-sm md:w-lg rounded-r-none border-r-0 outline-none dark:bg-zinc-600 focus:outline-none focus:ring-0 focus:border-none" />
-        <Button onClick={searchQueryHandler} variant="custom">Search</Button>
+        <Input onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search latest courses" className="w-2xs py-2 sm:w-sm md:w-lg rounded-r-none border-r-0 outline-none dark:bg-zinc-600 focus:outline-none focus:ring-0 focus:border-none" />
+        <Button onClick={searchQueryHandler} variant="custom" className="!rounded-l-none">Search</Button>
       </div>
       <div>
         <Button onClick={() => navigate(`/course/search?query`)} variant="custom">Explore All Courses</Button>

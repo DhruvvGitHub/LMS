@@ -16,6 +16,13 @@ import EditLecture from "./pages/admin/lecture/EditLecture";
 import CourseDetails from "./pages/student/CourseDetails";
 import CourseProgress from "./pages/student/CourseProgress";
 import SearchPage from "./pages/student/SearchPage";
+import {
+  AdminProtectedRoute,
+  AuthenticatedUser,
+  ProtectedRoute,
+} from "./components/ProtectedRoutes";
+import PurchaseCourseProtectedRoute from "./components/PurchaseCourseProtectedRoute";
+import { ThemeProvider } from "./components/ThemeProvider";
 
 function App() {
   const appRouter = createBrowserRouter([
@@ -31,66 +38,92 @@ function App() {
             </>
           ),
         },
-        { path: "login", element: <Login /> },
+        {
+          path: "login",
+          element: (
+            <AuthenticatedUser>
+              <Login />
+            </AuthenticatedUser>
+          ),
+        },
         {
           path: "my-learnings",
-          element: <MyLearning />
+          element: <MyLearning />,
         },
         {
           path: "/profile",
-          element: <Profile />
+          element: (
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          ),
         },
         {
           path: "/course/search",
-          element: <SearchPage />
+          element: <SearchPage />,
         },
         {
           path: "/course-detail/:id",
-          element: <CourseDetails />
+          element: (
+            <ProtectedRoute>
+              <CourseDetails />
+            </ProtectedRoute>
+          ),
         },
         {
           path: "/course-progress/:id",
-          element: <CourseProgress />
+          element: (
+            <ProtectedRoute>
+              <PurchaseCourseProtectedRoute>
+              <CourseProgress />
+              </PurchaseCourseProtectedRoute>
+            </ProtectedRoute>
+          ),
         },
-        // admin routes start from here 
+        // admin routes start from here
         {
           path: "admin",
-          element: <Sidebar />,
+          element: (
+            <AdminProtectedRoute>
+              <Sidebar />
+            </AdminProtectedRoute>
+          ),
           children: [
             {
               path: "dashboard",
-              element: <Dashboard />
+              element: <Dashboard />,
             },
             {
               path: "courses",
-              element: <CourseTable />
+              element: <CourseTable />,
             },
             {
               path: "courses/create",
-              element: <CreateCourse />
+              element: <CreateCourse />,
             },
             {
               path: "courses/:id",
-              element: <EditCourse />
+              element: <EditCourse />,
             },
             {
               path: "courses/:id/lectures",
-              element: <CreateLecture />
+              element: <CreateLecture />,
             },
             {
               path: "courses/:id/lectures/:lectureId",
-              element: <EditLecture />
+              element: <EditLecture />,
             },
-          ]
-        }
+          ],
+        },
       ],
     },
   ]);
 
   return (
     <div>
-      
-      <RouterProvider router={appRouter} />
+      <ThemeProvider>
+      <RouterProvider router={appRouter} />\
+      </ThemeProvider>
     </div>
   );
 }
