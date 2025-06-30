@@ -129,7 +129,7 @@ export function Login() {
             <Button onClick={() => handleRegistration("login")}>
               {loginLoading ? (
                 <div className="flex items-center gap-2">
-                  <PulseLoader size="12" color="white" />
+                  <PulseLoader size="12px" color="white" />
                   <h5>Please wait</h5>
                 </div>
                 ) : "Login"}
@@ -186,7 +186,7 @@ export function Login() {
             <Button onClick={() => handleRegistration("signup")}>
               {registerLoading ? (
                 <div className="flex items-center gap-2">
-                  <PulseLoader size="12" color="white" />
+                  <PulseLoader size="12px" color="white" />
                   <h5>Please wait</h5>
                 </div>
                 ) : "Create an account"}

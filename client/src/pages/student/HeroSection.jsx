@@ -1,16 +1,22 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
 const HeroSection = () => {
+  const navigate = useNavigate()
 
-  const [searchCourse, setsearchCourse] = useState("")
+  const [searchQuery, setSearchQuery] = useState("")
 
-  const searchCourseHandler = () => {
-    if (searchCourse.trim() === "") {
-      toast.error("Please eneter something to search a course")
+  const searchQueryHandler = (e) => {
+    e.preventDefault()
+    if (searchQuery.trim() === "") {
+      toast.error("Please enter something to search a course")
+    } else {
+      navigate(`/course/search?query=${searchQuery}`)
     }
+    setSearchQuery("")
   }
 
   return (
@@ -25,11 +31,11 @@ const HeroSection = () => {
         </p>
       </div>
       <div className="flex items-center">
-        <Input onChange={(e) => setsearchCourse(e.target.vlaue)} placeholder="Search latest courses" className="w-2xs sm:w-sm md:w-lg rounded-r-none border-r-0 outline-none dark:bg-zinc-600 focus:outline-none focus:ring-0 focus:border-none" />
-        <Button onClick={searchCourseHandler} variant="custom">Search</Button>
+        <Input onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search latest courses" className="w-2xs sm:w-sm md:w-lg rounded-r-none border-r-0 outline-none dark:bg-zinc-600 focus:outline-none focus:ring-0 focus:border-none" />
+        <Button onClick={searchQueryHandler} variant="custom">Search</Button>
       </div>
       <div>
-        <Button variant="outline" className="mt-4 bg-gradient-to-r from-purple-500 via-zinc-800 to-pink-600 text-white hover:text-white">Explore All Courses</Button>
+        <Button onClick={() => navigate(`/course/search?query`)} variant="custom">Explore All Courses</Button>
       </div>
     </div>
   );

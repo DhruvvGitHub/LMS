@@ -38,7 +38,7 @@ const CourseDetails = () => {
   }
 
   return (
-    <div>
+    <div className="">
       <div>
         <div className="flex flex-col gap-3 bg-linear-to-r from-purple-500 via-zinc-700 to-pink-500 text-white px-4 py-8">
           <div>

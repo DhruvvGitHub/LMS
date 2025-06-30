@@ -18,6 +18,28 @@ export const courseApi = createApi({
       }),
       invalidatesTags: ["Refetch_Creator_Course"],
     }),
+    getSearchCourse: builder.query({
+      query: ({searchQuery, categories, sortByPrice}) => {
+        // build a query string 
+        let queryString = `/search/?query=${encodeURIComponent(searchQuery)}`
+
+        // append category 
+        if(categories && categories.length > 0) {
+          const categoriesString = categories.map(encodeURIComponent).join(",")
+          queryString += `&categories=${categoriesString}`
+        }
+
+        // append sort by price if available 
+        if(sortByPrice) {
+          queryString += `&sortByPrice=${encodeURIComponent(sortByPrice)}`
+        }
+
+        return {
+          url: queryString,
+          method: "GET"
+        }
+      }
+    }),
     getCreatorCourse: builder.query({
       query: () => ({
         url: "/get",
@@ -95,6 +117,7 @@ export const courseApi = createApi({
 
 export const {
   useCreateCourseMutation,
+  useGetSearchCourseQuery,
   useGetPublishedCoursesQuery,
   useGetCreatorCourseQuery,
   useEditCourseMutation,

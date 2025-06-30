@@ -84,7 +84,7 @@ useEffect(() => {
         <h2 className="text-3xl font-semibold">{courseDetails?.title}</h2>
 <Button
   onClick={completed ? handleIncompleteCourse : handleCompleteCourse}
-  variant="default"
+  variant="custom"
 >
   Mark as {completed ? "Incomplete" : "Completed"}
 </Button>
@@ -96,7 +96,7 @@ useEffect(() => {
           <video
             src={currentLecture?.videoUrl}
             controls
-            onPlay={() => handleLectureProgress(currentLecture?._id || initialLecture?._id)}
+            onEnded={() => handleLectureProgress(currentLecture?._id || initialLecture?._id)}
             className="w-full h-auto md:rounded-lg"
           />
           <div className="mt-2">

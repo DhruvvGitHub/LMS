@@ -76,29 +76,32 @@ const Profile = () => {
     ));
   }
 
+  
   const user = data && data.user;
+  console.log(user);
   return (
     <div>
       <h2 className="text-xl md:text-2xl font-medium mb-4">Profile Details</h2>
       <Card className="px-4">
         <div className="flex flex-col gap-4">
-          <div>
+          <div className="flex items-center">
             <Avatar className="w-20 h-20">
-              <AvatarImage src={user.photoUrl} />
+              <AvatarImage src={user?.photoUrl} />
               <AvatarFallback>CN</AvatarFallback>
             </Avatar>
+            <h5>By {user?.enrolledCourses?.creator?.name}</h5>
           </div>
           <div className="flex flex-col gap-2">
             <h2 className="font-medium">
-              Name: <span className="text-zinc-500">{user.name}</span>{" "}
+              Name: <span className="text-zinc-500">{user?.name}</span>{" "}
             </h2>
             <h2 className="font-medium">
-              Email: <span className="text-zinc-500">{user.email}</span>{" "}
+              Email: <span className="text-zinc-500">{user?.email}</span>{" "}
             </h2>
             <h2 className="font-medium">
               Role:{" "}
               <span className="text-zinc-500">
-                {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
+                {user?.role.charAt(0).toUpperCase() + user?.role.slice(1)}
               </span>{" "}
             </h2>
           </div>

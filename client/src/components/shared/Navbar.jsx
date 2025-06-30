@@ -43,7 +43,7 @@ const Navbar = () => {
     <div className="w-full flex items-center justify-between px-4 py-6 dark:bg-[#0A0A0A] bg-white border-b dark:border-b-gray-600 border-b-gray-200 z-10">
       <div className="flex items-center gap-2">
         <School size={30} />
-        <h2 className="hidden font-semibold text-2xl">LearnStack</h2>
+        <h2 className="font-semibold text-2xl">LearnStack</h2>
       </div>
       <div className="flex items-center gap-4">
         <div className="hidden md:flex">
