@@ -85,9 +85,9 @@ export function Login() {
 
 
   return (
-<div className="w-full flex items-center justify-center">
-  <div className="flex w-full max-w-sm flex-col gap-6">
-    <Tabs defaultValue="login">
+<div className="w-full h-full items-center justify-center">
+  <div className="w-full h-full flex items-center justify-center gap-6">
+    <Tabs defaultValue="login" className="w-sm lg:w-md">
       <TabsList className="w-full">
         <TabsTrigger value="login">Login</TabsTrigger>
         <TabsTrigger value="signup">Signup</TabsTrigger>

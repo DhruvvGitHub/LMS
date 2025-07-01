@@ -118,7 +118,7 @@ useEffect(() => {
                 onClick={() => handleSelectedLecture(lecture)}
                 key={lecture._id}
                 className={`mb-3 py-1 cursor-pointer ${
-                  currentLecture?._id === lecture?._id ? "bg-zinc-200" : ""
+                  currentLecture?._id === lecture?._id ? "bg-zinc-200 dark:bg-zinc-600" : ""
                 }`}
               >
                 <CardContent className="flex items-center justify-between p-4">
@@ -126,7 +126,7 @@ useEffect(() => {
                     {isLectureCompleted(lecture._id) ? (
                       <CheckCircle2 size={24} className="text-green-500 mr-2" />
                     ) : (
-                      <CirclePlay size={24} className="text-gray-500 mr-2" />
+                      <CirclePlay size={24} className="text-gray-500 dark:text-white mr-2" />
                     )}
                     <CardTitle className="text-lg font-medium">
                       {lecture.title}
@@ -151,3 +151,4 @@ useEffect(() => {
 };
 
 export default CourseProgress;
+

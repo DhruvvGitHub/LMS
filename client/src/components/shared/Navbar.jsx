@@ -60,12 +60,12 @@ const Navbar = () => {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
                   {" "}
-                  <Link to="/my-learnings" className="text-zinc-900">
+                  <Link to="/my-learnings" className="text-zinc-900 dark:text-white">
                     My Learnings
                   </Link>{" "}
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Link to="/profile" className="text-zinc-900">
+                  <Link to="/profile" className="text-zinc-900 dark:text-white">
                     My Profile
                   </Link>
                 </DropdownMenuItem>
@@ -96,7 +96,7 @@ const Navbar = () => {
           <DarkMode />
         </div>
         <div className="flex md:hidden">
-          <MobileNavbar />
+          <MobileNavbar user={user} />
         </div>
       </div>
     </div>
@@ -105,8 +105,20 @@ const Navbar = () => {
 
 export default Navbar;
 
-const MobileNavbar = () => {
-  const role = "instructor";
+const MobileNavbar = ({user}) => {
+  const navigate = useNavigate();
+
+  const [logoutUser, { data, isSuccess }] = useLogoutUserMutation();
+
+    const logoutHandler = async () => {
+    const res = await logoutUser().unwrap();
+    console.log(res);
+    if (res.success) {
+      toast.success(res.message);
+      navigate("/login");
+    }
+  };
+
   return (
     <Sheet>
       <SheetTrigger>
@@ -117,7 +129,7 @@ const MobileNavbar = () => {
           <div className="flex items-end justify-between">
             <SheetTitle className="mt-16 text-xl">LearnStack</SheetTitle>
             <Avatar>
-              <AvatarImage src="https://github.com/shadcn.png" />
+              <AvatarImage src={user?.photoUrl} />
               <AvatarFallback>CN</AvatarFallback>
             </Avatar>
           </div>
@@ -129,11 +141,11 @@ const MobileNavbar = () => {
             <Link to="/profile">
               <span>Edit Profile</span>
             </Link>
-            <Link>
+            <Link onClick={logoutHandler}>
               <span>Logout</span>
             </Link>
           </nav>
-          {role === "instructor" && (
+          {user?.role === "instructor" && (
             <SheetFooter>
               <Button>
                 <Link to="/admin/courses">Dashboard</Link>

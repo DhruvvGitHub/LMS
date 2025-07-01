@@ -26,6 +26,15 @@ import { ThemeProvider } from "./components/ThemeProvider";
 
 function App() {
   const appRouter = createBrowserRouter([
+      {
+      path: "/course-detail/:id",
+      element: (
+        <ProtectedRoute>
+          <Navbar />
+          <CourseDetails />
+        </ProtectedRoute>
+      )
+    },
     {
       element: <MainLayout />,
       children: [
@@ -61,14 +70,6 @@ function App() {
         {
           path: "/course/search",
           element: <SearchPage />,
-        },
-        {
-          path: "/course-detail/:id",
-          element: (
-            <ProtectedRoute>
-              <CourseDetails />
-            </ProtectedRoute>
-          ),
         },
         {
           path: "/course-progress/:id",

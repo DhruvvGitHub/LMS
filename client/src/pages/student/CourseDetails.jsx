@@ -60,11 +60,11 @@ const CourseDetails = () => {
             <h5>Students enrolled: {data?.course?.enrolledStudents?.length}</h5>
           </div>
         </div>
-        <div className="flex flex-col gap-2 my-4">
+        <div className="flex flex-col gap-2 my-4 px-4">
           <h2 className="text-2xl font-medium">Description</h2>
           <p>{data?.course?.description}</p>
         </div>
-        <div className="flex flex-col gap-4 md:flex-row">
+        <div className="flex flex-col gap-4 md:flex-row px-4">
           <div className="w-full md:w-1/2">
             <Card>
               <CardHeader>
