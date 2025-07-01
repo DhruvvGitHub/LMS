@@ -17,7 +17,7 @@ import {
 } from "@/features/api/authApi";
 import {PulseLoader} from "react-spinners"
 import { toast } from "sonner";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 
 export function Login() {
@@ -125,6 +125,7 @@ export function Login() {
                 required
                 autoComplete="off"
               />
+              <Link to="/forgot-password" className="text-blue-500">Forgot password?</Link>
             </div>
           </CardContent>
           <CardFooter>

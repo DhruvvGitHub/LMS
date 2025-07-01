@@ -23,17 +23,27 @@ import {
 } from "./components/ProtectedRoutes";
 import PurchaseCourseProtectedRoute from "./components/PurchaseCourseProtectedRoute";
 import { ThemeProvider } from "./components/ThemeProvider";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPasssword";
 
 function App() {
   const appRouter = createBrowserRouter([
-      {
+    {
       path: "/course-detail/:id",
       element: (
         <ProtectedRoute>
           <Navbar />
           <CourseDetails />
         </ProtectedRoute>
-      )
+      ),
+    },
+    {
+      path: "forgot-password",
+      element: <ForgotPassword />,
+    },
+    {
+      path: "reset-password/:token",
+      element: <ResetPassword />,
     },
     {
       element: <MainLayout />,
@@ -76,7 +86,7 @@ function App() {
           element: (
             <ProtectedRoute>
               <PurchaseCourseProtectedRoute>
-              <CourseProgress />
+                <CourseProgress />
               </PurchaseCourseProtectedRoute>
             </ProtectedRoute>
           ),
@@ -123,7 +133,7 @@ function App() {
   return (
     <div>
       <ThemeProvider>
-      <RouterProvider router={appRouter} />
+        <RouterProvider router={appRouter} />
       </ThemeProvider>
     </div>
   );
