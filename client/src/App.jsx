@@ -123,7 +123,7 @@ function App() {
   return (
     <div>
       <ThemeProvider>
-      <RouterProvider router={appRouter} />\
+      <RouterProvider router={appRouter} />
       </ThemeProvider>
     </div>
   );

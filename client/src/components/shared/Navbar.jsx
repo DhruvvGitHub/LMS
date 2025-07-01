@@ -1,4 +1,4 @@
-import { Menu, School } from "lucide-react";
+import { LogOut, Menu, School } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -70,7 +70,10 @@ const Navbar = () => {
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={logoutHandler}>
+                  <Link className="flex  items-center gap-1 text-zinc-900 dark:text-white">
+                  <LogOut color="red"/>
                   Logout
+                  </Link>
                 </DropdownMenuItem>
                 {user.role === "instructor" && (
                   <DropdownMenuItem>
@@ -141,8 +144,9 @@ const MobileNavbar = ({user}) => {
             <Link to="/profile">
               <span>Edit Profile</span>
             </Link>
-            <Link onClick={logoutHandler}>
-              <span>Logout</span>
+            <Link onClick={logoutHandler} className="flex">
+              <LogOut />
+              <p>Logout</p>
             </Link>
           </nav>
           {user?.role === "instructor" && (

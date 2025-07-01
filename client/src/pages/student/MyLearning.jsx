@@ -14,8 +14,8 @@ const MyLearning = () => {
     console.log(data?.user?.enrolledCourses);
   return (
     <div className='w-full'>
-        <h2 className='text-xl md:text-2xl font-semibold'>All your purchased courses</h2>
-        <div className='w-full mt-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4'>
+        <h2 className='text-xl md:text-2xl font-semibold mt-4 mb-2'>All your purchased courses</h2>
+        <div className='w-full mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4'>
             {
                 isLoading ? Array.from({length:8}).map((_, index) => (
                     <MyLearningSkeleton key={index} />

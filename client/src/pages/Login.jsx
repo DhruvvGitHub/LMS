@@ -85,8 +85,8 @@ export function Login() {
 
 
   return (
-<div className="w-full h-full items-center justify-center">
-  <div className="w-full h-full flex items-center justify-center gap-6">
+<div className="w-full h-full">
+  <div className="w-full h-full flex items-center justify-center">
     <Tabs defaultValue="login" className="w-sm lg:w-md">
       <TabsList className="w-full">
         <TabsTrigger value="login">Login</TabsTrigger>
@@ -111,6 +111,7 @@ export function Login() {
                 type="text"
                 placeholder="pedro@gmail.com"
                 required
+                autoComplete="off"
               />
             </div>
             <div className="grid gap-3">
@@ -122,6 +123,7 @@ export function Login() {
                 onChange={(e) => changeInputHandler(e, "login")}
                 type="password"
                 required
+                autoComplete="off"
               />
             </div>
           </CardContent>
@@ -156,6 +158,7 @@ export function Login() {
                 type="text"
                 placeholder="Pedro Duarte"
                 required
+                autoComplete="off"
               />
             </div>
             <div className="grid gap-3">
@@ -168,6 +171,7 @@ export function Login() {
                 type="text"
                 placeholder="pedro@gmail.com"
                 required
+                autoComplete="off"
               />
             </div>
             <div className="grid gap-3">
@@ -179,6 +183,7 @@ export function Login() {
                 onChange={(e) => changeInputHandler(e, "signup")}
                 type="password"
                 required
+                autoComplete="off"
               />
             </div>
           </CardContent>

@@ -34,7 +34,7 @@ const CreateCourse = () => {
     console.log(input);
     const result = await createCourse({
       title: input.title,
-      category: input.category,
+      category: input.category.toLowerCase(),
     });
     console.log(result);
     if ("data" in result && result.data.success) {
@@ -76,7 +76,18 @@ const CreateCourse = () => {
                 <SelectItem value="Web Development">Web Development</SelectItem>
                 <SelectItem value="Data Science">Data Science</SelectItem>
                 <SelectItem value="Programming">Programming</SelectItem>
-                <SelectItem value="ai">AI</SelectItem>
+                <SelectItem value="AI">AI</SelectItem>
+                <SelectItem value="Mobile Development">Mobile Development</SelectItem>
+                <SelectItem value="Cloud Computing">Cloud Computing</SelectItem>
+                <SelectItem value="DevOps">DevOps</SelectItem>
+                <SelectItem value="Cybersecurity">Cybersecurity</SelectItem>
+                <SelectItem value="Blockchain">Blockchain</SelectItem>
+                <SelectItem value="Game Development">Game Development</SelectItem>
+                <SelectItem value="Database">Database</SelectItem>
+                <SelectItem value="Machine Learning">Machine Learning</SelectItem>
+                <SelectItem value="UI/UX Design">UI/UX Design</SelectItem>
+                <SelectItem value="Internet of Things">Internet of Things</SelectItem>
+                <SelectItem value="AR/VR">AR/VR</SelectItem>
               </SelectContent>
             </Select>
           </div>

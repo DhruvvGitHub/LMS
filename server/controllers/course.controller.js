@@ -18,7 +18,7 @@ export const createCourse = async (req, res) => {
 
     const course = await Course.create({
       title,
-      category,
+      category: category.toLowerCase(),
       creator: req.userId,
     });
     return res.status(201).json({
@@ -110,7 +110,7 @@ export const editCourse = async (req, res) => {
       title,
       subtitle,
       description,
-      category,
+      category: category.toLowerCase(),
       difficultyLevel,
       originalPrice,
       sellingPrice,
@@ -186,12 +186,17 @@ export const togglePublishCourse = async (req, res) => {
 export const searchCourse = async(req, res) => {
   try {
     const queryParams = req.query || {}; // fallback to empty object if undefined
-const {
-  query = "",
-  categories = [],
-  sortByPrice = ""
-} = queryParams;
+    let {
+      query = "",
+      categories = [],
+      sortByPrice = ""
+    } = queryParams;
 
+    // Normalize categories to lowercase
+    if (typeof categories === 'string') {
+      categories = categories.split(',');
+    }
+    categories = categories.map(cat => cat.toLowerCase());
 
     // create search query 
     const searchCriteria = {

@@ -83,7 +83,7 @@ const CourseTab = () => {
     formData.append("title", input.title);
     formData.append("subtitle", input.subtitle);
     formData.append("description", input.description);
-    formData.append("category", input.category);
+    formData.append("category", input.category.toLowerCase());
     formData.append("difficultyLevel", input.difficultyLevel);
     formData.append("originalPrice", input.originalPrice);
     formData.append("sellingPrice", input.sellingPrice);

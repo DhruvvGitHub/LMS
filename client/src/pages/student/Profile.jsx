@@ -80,8 +80,8 @@ const Profile = () => {
   const user = data && data.user;
   console.log(user);
   return (
-    <div>
-      <h2 className="text-xl md:text-2xl font-medium mb-4">Profile Details</h2>
+    <div className="mb-4">
+      <h2 className="text-xl md:text-2xl font-medium mt-2 mb-4">Profile Details</h2>
       <Card className="px-4">
         <div className="flex flex-col gap-4">
           <div className="flex items-center">
@@ -89,7 +89,6 @@ const Profile = () => {
               <AvatarImage src={user?.photoUrl} />
               <AvatarFallback>CN</AvatarFallback>
             </Avatar>
-            <h5>By {user?.enrolledCourses?.creator?.name}</h5>
           </div>
           <div className="flex flex-col gap-2">
             <h2 className="font-medium">

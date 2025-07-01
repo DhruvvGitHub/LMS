@@ -5,11 +5,12 @@ const MainLayout = () => {
   return (
     <div className="h-screen flex flex-col">
       <Navbar />
-      <div className="w-full flex-1 px-4 flex flex-col">
+      <div className="flex-1 overflow-y-auto px-4">
         <Outlet />
       </div>
     </div>
   );
 };
+
 
 export default MainLayout;

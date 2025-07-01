@@ -14,13 +14,13 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
-          "text-black bg-background shadow-md border-1 border-zinc-300 hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+          "text-black bg-background shadow-md border-1 border-zinc-300 hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 dark:text-white dark:border-zinc-300",
         secondary:
           "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
-        custom: "bg-gradient-to-r from-purple-500 via-zinc-800 dark:via-zinc-500 to-pink-600 text-white hover:text-white"
+        custom: "bg-gradient-to-r from-purple-500 via-zinc-800 dark:via-zinc-800 to-pink-600 text-white hover:text-white"
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",
