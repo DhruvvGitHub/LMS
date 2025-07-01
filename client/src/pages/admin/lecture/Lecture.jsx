@@ -10,7 +10,7 @@ const Lecture = ({ lecture, courseId, index }) => {
     }
 
   return (
-    <div className="flex items-center justify-between px-2 py-2 rounded-sm bg-zinc-100">
+    <div className="flex items-center justify-between px-2 py-2 rounded-sm bg-zinc-100 dark:bg-zinc-700">
       <div className="flex items-center gap-2">
         <h3 className="text-lg font-medium">Lecture {index+1} - {lecture.title}</h3>
       </div>

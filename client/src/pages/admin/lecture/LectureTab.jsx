@@ -49,7 +49,7 @@ const LectureTab = () => {
   useEffect(() => {
     if (lecture) {
       setTitle(lecture.title);
-      setisFree(lecture.isFreeForPreview)
+      setisFree(lecture.isFreeForPreview);
       setUploadVideoInfo(lecture.videoInfo);
     }
   }, [lecture]);
@@ -120,23 +120,25 @@ const LectureTab = () => {
     <div>
       <Card>
         <CardHeader className="flex items-center justify-between">
-          <div>
-            <h2 className="text-xl">Edit lecture</h2>
-            <CardDescription>
-              <p>Make changes to your lecture, and click save when done</p>
-            </CardDescription>
-          </div>
-          <div>
-            <Button onClick={removeLectureHandler} variant="destructive">
-              {removeLectureLoading ? (
-                <div className="flex items-center gap-2">
-                  <PulseLoader size="12px" color="white" />
-                  <h5>Please wait</h5>
-                </div>
-              ) : (
-                "Remove Lecture"
-              )}
-            </Button>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <div>
+              <h2 className="text-xl">Edit lecture</h2>
+              <CardDescription>
+                <p>Make changes to your lecture, and click save when done</p>
+              </CardDescription>
+            </div>
+            <div>
+              <Button onClick={removeLectureHandler} variant="destructive">
+                {removeLectureLoading ? (
+                  <div className="flex items-center gap-2">
+                    <PulseLoader size="12px" color="white" />
+                    <h5>Please wait</h5>
+                  </div>
+                ) : (
+                  "Remove Lecture"
+                )}
+              </Button>
+            </div>
           </div>
         </CardHeader>
         <CardContent>
@@ -158,7 +160,6 @@ const LectureTab = () => {
               type="file"
               accept="video/*"
               placeholder="Ex. Introduction to Javascript"
-              className="w-fit mb-2"
             />
             {mediaProgress && (
               <div>

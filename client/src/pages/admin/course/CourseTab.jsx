@@ -130,14 +130,14 @@ const CourseTab = () => {
   return (
     <div>
       <Card>
-        <CardHeader className="flex items-baseline justify-between">
+        <CardHeader className="flex flex-col md:flex-row items-baseline justify-between">
           <div>
             <CardTitle>Update Course Information</CardTitle>
             <CardDescription>
               Enter your email below to login to your account
             </CardDescription>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <Button variant="outline">Remove Course</Button>
             <Button
             disabled={courseByIdData?.course?.lectures.length === 0}
@@ -183,7 +183,7 @@ const CourseTab = () => {
                   name="description"
                 />
               </div>
-              <div className="flex gap-20">
+              <div className="flex flex-col gap-4 sm:items-center sm:flex-row sm:gap-10">
                 <div>
                   <Label className="text-lg">Category</Label>
                   <Select

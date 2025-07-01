@@ -137,7 +137,7 @@ const MobileNavbar = ({user}) => {
             </Avatar>
           </div>
           <SheetDescription></SheetDescription>
-          <nav className="flex flex-col gap-2">
+          <nav className="flex flex-col gap-4">
             <Link to="/my-learnings">
               <span>My Learnings</span>
             </Link>
@@ -145,7 +145,7 @@ const MobileNavbar = ({user}) => {
               <span>Edit Profile</span>
             </Link>
             <Link onClick={logoutHandler} className="flex">
-              <LogOut />
+              <LogOut color="red" />
               <p>Logout</p>
             </Link>
           </nav>
