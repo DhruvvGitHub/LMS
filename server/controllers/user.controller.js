@@ -11,7 +11,8 @@ import {
 
 export const register = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, role } = req.body;
+    console.log(role);
 
     if (!name || !email || !password) {
       return res.status(400).json({
@@ -29,10 +30,12 @@ export const register = async (req, res) => {
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
+    const checkRole = role ? "instructor" : "student"
     await User.create({
       name,
       email,
       password: hashedPassword,
+      role: checkRole
     });
     return res.status(201).json({
       success: true,
