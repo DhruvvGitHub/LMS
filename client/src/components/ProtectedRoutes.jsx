@@ -1,8 +1,15 @@
 import { useSelector } from "react-redux"
 import { Navigate } from "react-router-dom";
+import { useLoadUserQuery } from "@/features/api/authApi";
+import LoadingScreen from "./loader/LoadingScreen";
 
 export const ProtectedRoute = ({children}) => {
     const {isAuthenticated} = useSelector(store=>store.auth);
+    const {isLoading, isFetching, isUninitialized} = useLoadUserQuery();
+
+    if (isLoading || isFetching || isUninitialized) {
+       return <LoadingScreen / >
+    }
 
     if(!isAuthenticated){
         return <Navigate to="/login"/>
@@ -10,6 +17,7 @@ export const ProtectedRoute = ({children}) => {
 
     return children;
 }
+
 export const AuthenticatedUser = ({children}) => {
     const {isAuthenticated} = useSelector(store=>store.auth);
 
@@ -22,6 +30,11 @@ export const AuthenticatedUser = ({children}) => {
 
 export const AdminProtectedRoute = ({children}) => {
     const {user, isAuthenticated} = useSelector(store=>store.auth);
+    const {isLoading, isFetching, isUninitialized} = useLoadUserQuery();
+
+    if (isLoading || isFetching || isUninitialized) {
+        return null; // Or <LoadingScreen /> if you want a spinner
+    }
 
     if(!isAuthenticated){
         return <Navigate to="/login"/>
