@@ -22,17 +22,22 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import { useLogoutUserMutation } from "@/features/api/authApi";
 import { toast } from "sonner";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { authApi } from "@/features/api/authApi";
+import { userLoggedOut } from "@/features/authSlice";
 
 const Navbar = () => {
   const { user } = useSelector((store) => store.auth);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const [logoutUser, { data, isSuccess }] = useLogoutUserMutation();
 
   const logoutHandler = async () => {
     const res = await logoutUser().unwrap();
     if (res.success) {
+      dispatch(userLoggedOut());
+      dispatch(authApi.util.resetApiState());
       toast.success(res.message);
       navigate("/login");
     }

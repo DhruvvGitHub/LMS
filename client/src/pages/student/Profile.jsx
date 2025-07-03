@@ -19,7 +19,7 @@ import {
   useLoadUserQuery,
   useUpdateUserMutation,
 } from "@/features/api/authApi";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { MoonLoader } from "react-spinners";
 
@@ -59,8 +59,8 @@ const Profile = () => {
 
       if (res.success) {
         toast.success("Profile updated successfully");
-        setOpen(false); 
-        refetch()
+        setOpen(false);
+        refetch();
       } else {
         toast.error(res.message || "Could not update profile");
       }
@@ -70,17 +70,27 @@ const Profile = () => {
     }
   };
 
+  const userr = data?.user;
+  useEffect(() => {
+    if (userr) {
+      setInput({
+        name: userr.name,
+      });
+    }
+  }, [userr]);
+
   if (isLoading || isFetching || !data) {
     return Array.from({ length: 8 }).map((_, index) => (
       <ProfileSkeleton key={index} />
     ));
   }
 
-  
   const user = data && data.user;
   return (
     <div className="mb-4">
-      <h2 className="text-xl md:text-2xl font-medium mt-2 mb-4">Profile Details</h2>
+      <h2 className="text-xl md:text-2xl font-medium mt-2 mb-4">
+        Profile Details
+      </h2>
       <Card className="px-4">
         <div className="flex flex-col gap-4">
           <div className="flex items-center">
@@ -139,6 +149,13 @@ const Profile = () => {
                       accept="image/*"
                       name="profile-photo"
                     />
+                    {userr.photoUrl ? (
+                      <p className="text-xs text-zinc-500">
+                        Choose a new profile photo if you want to update it
+                      </p>
+                    ) : (
+                      ""
+                    )}
                   </div>
                 </div>
                 <DialogFooter>

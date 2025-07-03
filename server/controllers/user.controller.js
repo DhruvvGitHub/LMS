@@ -112,7 +112,6 @@ export const getUserProfile = async (req, res) => {
         message: "User not found",
       });
     }
-
     return res.status(200).json({
       success: true,
       message: "User fetched successfully",
@@ -146,7 +145,12 @@ export const updateProfile = async (req, res) => {
     // then upload new photo
     const cloudResponse = await uploadMedia(profilePhoto?.path);
     const photoUrl = cloudResponse?.secure_url;
-    const updatedData = { name, photoUrl };
+    let updatedData = {}
+    if(name) {
+      updatedData = { name, photoUrl };
+    } if(!name) {
+      updatedData = { photoUrl };
+    }
 
     const updatedUser = await User.findByIdAndUpdate(userId, updatedData, {
       new: true,

@@ -8,6 +8,7 @@ export const authApi = createApi({
     baseUrl: USER_API,
     credentials: "include",
   }),
+  tagTypes: ["User"],
   endpoints: (builder) => ({
     registerUser: builder.mutation({
       query: (inputData) => ({
@@ -15,6 +16,7 @@ export const authApi = createApi({
         method: "POST",
         body: inputData,
       }),
+      invalidatesTags: ["User"],
     }),
     loginUser: builder.mutation({
       query: (inputData) => ({
@@ -26,10 +28,12 @@ export const authApi = createApi({
         try {
           const result = await queryFulfilled;
           dispatch(userLoggedIn({ user: result.data.user }));
+          dispatch(authApi.util.invalidateTags(["User"]));
         } catch (error) {
           console.log(error);
         }
       },
+      invalidatesTags: ["User"],
     }),
     logoutUser: builder.mutation({
         query: () => ({
@@ -39,17 +43,20 @@ export const authApi = createApi({
         async onQueryStarted(_, { queryFulfilled, dispatch }) {
         try {
           dispatch(userLoggedOut({ user: null }));
+          dispatch(authApi.util.resetApiState());
         } catch (error) {
           console.log(error);
         }
-      }
+      },
+      invalidatesTags: ["User"],
     }),
     loadUser: builder.query({
       query: () => ({
         url: "profile",
         method: "GET",
       }),
-       async onQueryStarted(_, { queryFulfilled, dispatch }) {
+      providesTags: ["User"],
+      async onQueryStarted(_, { queryFulfilled, dispatch }) {
         try {
           const result = await queryFulfilled;
           dispatch(userLoggedIn({ user: result?.data?.user }));
@@ -65,6 +72,7 @@ export const authApi = createApi({
         body: formData,
         credentials: "include"
       }),
+      invalidatesTags: ["User"],
     })
   }),
 });

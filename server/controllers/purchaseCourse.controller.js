@@ -148,7 +148,6 @@ export const getCourseDetailsWithPurchaseStatus = async (req, res) => {
     const courseId = req.params.courseId;
     const userId = req.userId;
 
-
     const course = await Course.findById(courseId)
       .populate({ path: "creator" })
       .populate({ path: "lectures" });

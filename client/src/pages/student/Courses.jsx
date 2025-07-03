@@ -5,7 +5,11 @@ import { useGetPublishedCoursesQuery } from "@/features/api/courseApi";
 
 const Courses = () => {
   const [isLoading, setisLoading] = useState(false);
-  const {data, isLoading:publishedCourseLoading, error} = useGetPublishedCoursesQuery()
+  const {
+    data,
+    isLoading: publishedCourseLoading,
+    error,
+  } = useGetPublishedCoursesQuery();
 
   return (
     <div className="mt-8">
@@ -16,10 +20,10 @@ const Courses = () => {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
         {publishedCourseLoading
-          ? data?.courses?.map((_, index) => (
-              <CourseSkeleton key={index} />
-            ))
-          : data?.courses?.map((course, index) => <Course key={index} course={course} buttonText="Buy now" />)}
+          ? data?.courses?.map((_, index) => <CourseSkeleton key={index} />)
+          : data?.courses?.map((course, index) => (
+              <Course key={index} course={course} buttonText="Buy now" />
+            ))}
       </div>
     </div>
   );
