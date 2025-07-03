@@ -44,7 +44,7 @@ const SearchPage = () => {
         <div>
           <Filter handleFilterChange={handleFilterChange} />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 justify-center mx-auto">
           {isLoading ? (
             <CourseSkeleton />
           ) : isEmpty ? (
@@ -82,5 +82,9 @@ const CourseSkeleton = () => {
 };
 
 const CourseNotFound = () => {
-  return <h2>Course not found</h2>;
+  return (
+    <div className="col-span-full">
+      <h2 className="text-center text-lg text-zinc-500 mx-auto">We are working to bring courses of your interests soon!</h2>
+    </div>
+  )
 };

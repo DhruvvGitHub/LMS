@@ -51,7 +51,7 @@ const SearchResult = ({ courseId, buttonText, course }) => {
                         className="w-8 h-8 rounded-full"
                       />
                       <h5 className="text-md text-zinc-500">
-                        {course?.creator.name}
+                       By {course?.creator.name}
                       </h5>
                     </div>
                     <Badge className="px-2 text-xs">

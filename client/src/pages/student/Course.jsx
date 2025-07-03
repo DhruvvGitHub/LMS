@@ -26,7 +26,7 @@ const Course = ({ course, buttonText }) => {
                       alt="U"
                     />
                     <h5 className="text-md text-zinc-500">
-                      {course?.creator?.name}
+                      By {course?.creator?.name}
                     </h5>
                   </div>
                   <Badge className="p-1 mt-2">{course?.difficultyLevel?.toUpperCase()}</Badge>

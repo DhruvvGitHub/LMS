@@ -21,7 +21,7 @@ const MyLearning = () => {
                 ) )  : myLearning.length === 0 ? 
                     <div className='w-full col-span-full mt-8 flex flex-col items-center'>
                 <p className='text-center text-lg md:text-xl lg:text-2xl text-zinc-500'>You are not enrolled in any course</p>
-                <Button onClick={()=> navigate("/")} variant="outline" className="w-fit mt-4 bg-gradient-to-r from-purple-500 via-zinc-800 to-pink-600 text-white hover:text-white">Explore All Courses</Button>
+                <Button onClick={() => navigate(`/course/search?query`)} variant="outline" className="w-fit mt-4 bg-gradient-to-r from-purple-500 via-zinc-800 to-pink-600 text-white hover:text-white">Explore All Courses</Button>
                     </div>
              : (
                      myLearning.map((course, index) => (
