@@ -12,7 +12,6 @@ import {
 export const register = async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
-    console.log(role);
 
     if (!name || !email || !password) {
       return res.status(400).json({
@@ -30,12 +29,12 @@ export const register = async (req, res) => {
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const checkRole = role ? "instructor" : "student"
+    const checkRole = role ? "instructor" : "student";
     await User.create({
       name,
       email,
       password: hashedPassword,
-      role: checkRole
+      role: checkRole,
     });
     return res.status(201).json({
       success: true,
@@ -99,14 +98,14 @@ export const getUserProfile = async (req, res) => {
     const userId = req.userId;
 
     const user = await User.findById(userId)
-  .populate({
-    path: "enrolledCourses",
-    populate: {
-      path: "creator",  // This populates the creator inside each enrolled course
-      select: "-password" // Exclude password if creator is a User model
-    }
-  })
-  .select("-password");
+      .populate({
+        path: "enrolledCourses",
+        populate: {
+          path: "creator", // This populates the creator inside each enrolled course
+          select: "-password", // Exclude password if creator is a User model
+        },
+      })
+      .select("-password");
     if (!user) {
       return res.status(404).json({
         success: false,
@@ -159,10 +158,9 @@ export const updateProfile = async (req, res) => {
       user: updatedUser,
     });
   } catch (error) {
-    console.log("Backend error:", error);
+    console.log(error);
   }
 };
-
 
 export const forgotPassword = async (req, res) => {
   const { email } = req.body;
@@ -190,7 +188,6 @@ export const forgotPassword = async (req, res) => {
   res.status(200).json({ message: "Reset link sent to your email" });
 };
 
-
 export const resetPassword = async (req, res) => {
   const { token } = req.params;
   const { password } = req.body;
@@ -202,7 +199,8 @@ export const resetPassword = async (req, res) => {
     resetPasswordExpires: { $gt: Date.now() },
   });
 
-  if (!user) return res.status(400).json({ message: "Token expired or invalid" });
+  if (!user)
+    return res.status(400).json({ message: "Token expired or invalid" });
 
   const hashedPassword = await bcrypt.hash(password, 10);
   user.password = hashedPassword; // Make sure you're hashing in your user model

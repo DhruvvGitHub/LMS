@@ -19,7 +19,7 @@ const SearchResult = ({ courseId, buttonText, course }) => {
     <div>
       <div>
         <Link to={`/course-detail/${course._id}`}>
-          <Card className="p-0 pb-4 overflow-hidden">
+          <Card className="p-0 pb-6 overflow-hidden">
             <img
               src={course?.courseThumbnail}
               className="w-full h-48 object-cover"

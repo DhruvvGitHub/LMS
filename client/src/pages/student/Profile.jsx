@@ -78,7 +78,6 @@ const Profile = () => {
 
   
   const user = data && data.user;
-  console.log(user);
   return (
     <div className="mb-4">
       <h2 className="text-xl md:text-2xl font-medium mt-2 mb-4">Profile Details</h2>

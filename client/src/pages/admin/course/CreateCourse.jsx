@@ -31,12 +31,10 @@ const CreateCourse = () => {
 
   const createCourseHandler = async (e) => {
     e.preventDefault();
-    console.log(input);
     const result = await createCourse({
       title: input.title,
       category: input.category.toLowerCase(),
     });
-    console.log(result);
     if ("data" in result && result.data.success) {
       toast.success(result.data.message);
       navigate("/admin/courses")

@@ -3,11 +3,9 @@ import { CourseProgress } from "../models/course.progress.model.js";
 // import { editLecture } from "./course.controller.js";
 
 export const getCourseProgress = async (req, res) => {
-    console.log("called");
   try {
     const { courseId } = req.params;
     const userId = req.userId;
-    console.log(courseId, userId);
 
     // step - 1: fetch the user course progress
     let courseProgress = await CourseProgress.findOne({

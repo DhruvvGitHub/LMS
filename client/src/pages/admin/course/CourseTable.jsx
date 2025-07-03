@@ -15,15 +15,6 @@ const CourseTable = () => {
   const { data, isLoading } = useGetCreatorCourseQuery();
   const navigate = useNavigate();
 
-  if (isLoading) {
-    console.log("loading");
-  }
-  if (data) {
-    console.log(data);
-  } else {
-    console.log("no");
-  }
-
   return (
     <div>
       <Button onClick={() => navigate("create")} variant="custom">

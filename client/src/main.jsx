@@ -9,8 +9,13 @@ import { useLoadUserQuery } from "./features/api/authApi";
 import LoadingScreen from "./components/loader/LoadingScreen";
 
 const Custom = ({ children }) => {
-  const { isLoading, isFetching, isUninitialized  } = useLoadUserQuery();
-  return <>{isLoading || isFetching || isUninitialized ? <LoadingScreen /> : children}</>;
+  const token = localStorage.getItem("token");
+  const queryResult = useLoadUserQuery(undefined, { skip: !token });
+
+  // Only show loading if we have a token and are actually loading/fetching
+  const isLoadingUser = token && (queryResult.isLoading || queryResult.isFetching);
+
+  return <>{isLoadingUser ? <LoadingScreen /> : children}</>;
 };
 
 createRoot(document.getElementById("root")).render(

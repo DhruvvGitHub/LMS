@@ -95,7 +95,6 @@ export const stripeWebhook = async (req, res) => {
 
   // Handle the checkout session completed event
   if (event.type === "checkout.session.completed") {
-    console.log("check session complete is called");
 
     try {
       const session = event.data.object;
@@ -149,7 +148,6 @@ export const getCourseDetailsWithPurchaseStatus = async (req, res) => {
     const courseId = req.params.courseId;
     const userId = req.userId;
 
-    console.log(courseId, userId);
 
     const course = await Course.findById(courseId)
       .populate({ path: "creator" })

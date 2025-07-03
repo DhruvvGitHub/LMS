@@ -11,7 +11,6 @@ const MyLearning = () => {
     const navigate = useNavigate()
     const {data, isLoading} = useLoadUserQuery()
     const myLearning = data?.user?.enrolledCourses
-    console.log(data?.user?.enrolledCourses);
   return (
     <div className='w-full'>
         <h2 className='text-xl md:text-2xl font-semibold mt-4 mb-2'>All your purchased courses</h2>

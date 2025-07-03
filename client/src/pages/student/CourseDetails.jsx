@@ -28,7 +28,6 @@ const CourseDetails = () => {
 
   const course = data?.course;
   const purchased = data?.purchased;
-  console.log(course);
   const navigate = useNavigate();
 
   const handleContinueCourse = () => {

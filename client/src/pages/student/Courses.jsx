@@ -6,7 +6,6 @@ import { useGetPublishedCoursesQuery } from "@/features/api/courseApi";
 const Courses = () => {
   const [isLoading, setisLoading] = useState(false);
   const {data, isLoading:publishedCourseLoading, error} = useGetPublishedCoursesQuery()
-  console.log(data);
 
   return (
     <div className="mt-8">

@@ -54,13 +54,11 @@ const CourseProgress = () => {
   };
 
   const handleCompleteCourse = async () => {
-    console.log(completeData);
     await completeCourse(courseId)
     refetch()
   }
 
   const handleIncompleteCourse =  async() => {
-    console.log(incompleteData);
     await incompleteCourse(courseId)
     refetch()
   }

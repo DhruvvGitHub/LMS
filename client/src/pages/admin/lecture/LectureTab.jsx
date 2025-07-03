@@ -43,7 +43,6 @@ const LectureTab = () => {
   ] = useRemoveLectureMutation();
 
   const { data: lectureData } = useGetLectureByIdQuery(lectureId);
-  console.log(lectureData);
   const lecture = lectureData?.lecture;
 
   useEffect(() => {
@@ -92,7 +91,6 @@ const LectureTab = () => {
       isFreeForPreview: isFree,
     });
 
-    console.log(res, data);
     if (res.data.success) {
       toast.success(res.data.message);
     }
@@ -104,7 +102,6 @@ const LectureTab = () => {
   const removeLectureHandler = async () => {
     try {
       const res = await removeLecture(lectureId);
-      console.log(res);
       if (res.data.success) {
         toast.success(res.data.message);
       }

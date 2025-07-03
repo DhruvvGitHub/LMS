@@ -68,7 +68,6 @@ export function Login() {
       ...prev,
       role: e.target.checked,
     }));
-    console.log(e.target.checked); // Use this instead to log latest value
   };
 
   const handleRegistration = async (type) => {

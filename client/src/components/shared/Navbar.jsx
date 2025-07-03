@@ -32,7 +32,6 @@ const Navbar = () => {
 
   const logoutHandler = async () => {
     const res = await logoutUser().unwrap();
-    console.log(res);
     if (res.success) {
       toast.success(res.message);
       navigate("/login");
@@ -115,7 +114,6 @@ const MobileNavbar = ({user}) => {
 
     const logoutHandler = async () => {
     const res = await logoutUser().unwrap();
-    console.log(res);
     if (res.success) {
       toast.success(res.message);
       navigate("/login");
