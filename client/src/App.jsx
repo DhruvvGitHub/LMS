@@ -25,6 +25,7 @@ import PurchaseCourseProtectedRoute from "./components/PurchaseCourseProtectedRo
 import { ThemeProvider } from "./components/ThemeProvider";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPasssword";
+import NotFound from "./components/NotFound";
 
 function App() {
   const appRouter = createBrowserRouter([
@@ -128,6 +129,10 @@ function App() {
         },
       ],
     },
+    {
+      path: "*",
+      element: <NotFound />
+    }
   ]);
 
   return (
