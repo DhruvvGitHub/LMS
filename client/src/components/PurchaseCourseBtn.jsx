@@ -25,8 +25,8 @@ const purchaseCourseHandler = async () => {
     >
       {isLoading ? (
         <div className="flex items-center gap-2">
-          <PulseLoader size="12px" color="white" />
-          <h5>Please wait</h5>
+          <PulseLoader size="12px" color={window.matchMedia('(prefers-color-scheme: dark)').matches ? 'black' : 'white'} />
+          <h5 className={window.matchMedia('(prefers-color-scheme: dark)').matches ? 'text-black' : 'text-white'}>Please wait</h5>
         </div>
       ) : (
         "Purchase"

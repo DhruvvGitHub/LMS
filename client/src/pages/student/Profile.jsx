@@ -165,8 +165,8 @@ const Profile = () => {
                   <Button type="submit" onClick={updateUserHandler}>
                     {updateLoading ? (
                       <div className="flex items-center gap-2">
-                        <MoonLoader size={16} color="white" />
-                        <span>Please wait</span>
+                        <MoonLoader size={16} color={window.matchMedia('(prefers-color-scheme: dark)').matches ? 'black' : 'white'} />
+                        <span className={window.matchMedia('(prefers-color-scheme: dark)').matches ? 'text-black' : 'text-white'}>Please wait</span>
                       </div>
                     ) : (
                       "Save Changes"

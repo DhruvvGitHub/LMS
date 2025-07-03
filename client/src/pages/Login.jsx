@@ -142,8 +142,8 @@ export function Login() {
                 <Button onClick={() => handleRegistration("login")}>
                   {loginLoading ? (
                     <div className="flex items-center gap-2">
-                      <PulseLoader size="12px" color="white" />
-                      <h5>Please wait</h5>
+                      <PulseLoader size="12px" color={window.matchMedia('(prefers-color-scheme: dark)').matches ? 'black' : 'white'} />
+                      <h5 className={window.matchMedia('(prefers-color-scheme: dark)').matches ? 'text-black' : 'text-white'}>Please wait</h5>
                     </div>
                   ) : (
                     "Login"
@@ -217,8 +217,8 @@ export function Login() {
                 <Button onClick={() => handleRegistration("signup")}>
                   {registerLoading ? (
                     <div className="flex items-center gap-2">
-                      <PulseLoader size="12px" color="white" />
-                      <h5>Please wait</h5>
+                      <PulseLoader size="12px" color={window.matchMedia('(prefers-color-scheme: dark)').matches ? 'black' : 'white'} />
+                      <h5 className={window.matchMedia('(prefers-color-scheme: dark)').matches ? 'text-black' : 'text-white'}>Please wait</h5>
                     </div>
                   ) : (
                     "Create an account"

@@ -8,7 +8,7 @@ export const ProtectedRoute = ({children}) => {
     const {isLoading, isFetching, isUninitialized} = useLoadUserQuery();
 
     if (isLoading || isFetching || isUninitialized) {
-       return <LoadingScreen / >
+       return <LoadingScreen />
     }
 
     if(!isAuthenticated){
@@ -33,7 +33,7 @@ export const AdminProtectedRoute = ({children}) => {
     const {isLoading, isFetching, isUninitialized} = useLoadUserQuery();
 
     if (isLoading || isFetching || isUninitialized) {
-        return null; // Or <LoadingScreen /> if you want a spinner
+        return <LoadingScreen />
     }
 
     if(!isAuthenticated){
